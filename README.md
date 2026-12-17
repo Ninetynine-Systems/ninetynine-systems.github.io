@@ -56,11 +56,11 @@ connected geometry in white on a dark tile; `favicon.ico` contains 16, 32, 48,
 static assets; GitHub Pages does not need Swift. Google Play developer icon
 and header exports are kept in `output/google-play/`.
 
-Orvia uses the selected Orbit mark in its product chapter, portfolio card, product
-page, and public notices. Its SVG/ICO favicons are under `orvia/`; the company
-favicon and header keep the company mark. `orvia/mark.svg` is the transparent
-standalone version. These are generated copies of `branding/orvia-orbit.svg`
-in the Orvia Android repository. Refresh them from that checkout with:
+Orvia uses the Coral mark from `branding/orvia-app.svg` in the Orvia Android
+repository. Its SVG and ICO favicons, Apple touch icon and 192px and 512px PNGs
+are under `orvia/`. The company favicon and header keep the company mark.
+`orvia/mark.svg` is the transparent version. Refresh the assets from the
+Orvia checkout with the following command.
 
 ```bash
 python3 scripts/export-orvia-brand.py --website-dir ../ninetyninesystems.github.io

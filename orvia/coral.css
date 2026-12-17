@@ -1,0 +1,18 @@
+/* Keep the plain site layout and scope the palette to Orvia content. */
+.plain main {
+  --page: #fffaf8;
+  --ink: #2d1b23;
+  --quiet: #705861;
+  --rule: #e7d5d9;
+  --link: #911b3e;
+  background: var(--page);
+  color: var(--ink);
+}
+.plain main .product-identity { color: var(--link); }
+.plain main .closing__inner { background: #fbe9e9; }
+.plain main .button:hover {
+  background: #751332;
+  border-color: #751332;
+  color: white;
+}
+.plain main :focus-visible { outline-color: #751332; }
