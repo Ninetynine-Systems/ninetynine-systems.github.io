@@ -1,0 +1,23 @@
+/* Scoped to Orvia routes. The company header and footer keep their own identity. */
+main {
+  --page: #fffaf8;
+  --ink: #2d1b23;
+  --muted: #705861;
+  --soft: #fbe9e9;
+  --soft-cool: #f6eded;
+  --line: #e7d5d9;
+  --coral-action: #a32245;
+  background: var(--page);
+  color: var(--ink);
+}
+main .page-hero {
+  background: radial-gradient(ellipse at 50% 110%, #fbd5db 0%, transparent 66%);
+}
+main .product-identity { color: var(--coral-action); }
+main .button:not(.button--light) {
+  background: var(--coral-action);
+  border-color: var(--coral-action);
+  color: white;
+}
+main .button:not(.button--light):hover { background: #801933; }
+main :focus-visible { outline-color: #861a39; }
