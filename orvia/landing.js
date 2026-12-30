@@ -1,7 +1,7 @@
 // Orvia landing page: the moving logo, rising words and videos that play only while seen.
 // One clock drives everything on screen. It stops when nothing shows, when the tab is
 // hidden and when the person prefers less motion. The page reads fully without this file.
-import { createMark, markPose, marks } from "./orvia-motion.mjs";
+import { createMark, easeOut, markPose, marks, outline, spring, wine, wipePose, wipeUnit } from "./orvia-motion.mjs";
 
 document.documentElement.classList.add("has-motion");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -134,4 +134,60 @@ for (const show of document.querySelectorAll(".o-show")) {
         const now = chapters.findLast(line => Number(line.dataset.at) <= video.currentTime + .2) ?? chapters[0];
         if (now.getAttribute("aria-pressed") !== "true") press(now);
     });
+}
+
+// The start of the page, as in the app. The cover is in the page from the first paint, in the
+// system's light or dark colour (see .o-cover in landing.css). Here the logo pops in, then its
+// shapes grow from the centre in wine and rose, and the third shape is a hole onto the page.
+// It is drawn on a canvas: in the app, changing clip paths was too slow on a phone.
+const POP = .75, WIPE = .95; // seconds
+function intro(cover) {
+    const root = document.documentElement;
+    const canvas = cover.querySelector("canvas"), pen = canvas.getContext("2d");
+    const from = getComputedStyle(cover).backgroundColor;
+    const logo = cover.appendChild(document.createElement("i"));
+    logo.className = "o-mark o-cover__logo";
+    const mark = mountMark(logo, marks.app);
+    root.classList.add("is-intro");
+    let start;
+    function frame(now) {
+        start ??= now;
+        const t = (now - start) / 1000, p = (t - POP) / WIPE;
+        if (p >= 1) { root.classList.remove("is-intro"); cover.remove(); return; }
+        mark.draw(markPose(t, spring(t / .8)));
+        if (p > 0) {
+            const width = cover.clientWidth, height = cover.clientHeight;
+            // The shapes move too fast for more pixels to show.
+            const density = Math.min(devicePixelRatio, 2);
+            if (canvas.width !== Math.ceil(width * density) || canvas.height !== Math.ceil(height * density)) {
+                canvas.width = Math.ceil(width * density);
+                canvas.height = Math.ceil(height * density);
+            }
+            pen.setTransform(density, 0, 0, density, 0, 0);
+            const x = width / 2, y = height / 2, unit = wipeUnit(width, height, x, y), pose = wipePose(p);
+            const fill = (layer, color) => {
+                if (pose[layer].scale <= 0) return;
+                pen.fillStyle = color;
+                pen.fill(new Path2D(outline(marks.app[layer], pose[layer], unit, x, y)));
+            };
+            pen.globalCompositeOperation = "source-over";
+            pen.fillStyle = from;
+            pen.fillRect(0, 0, width, height);
+            fill(0, wine);
+            fill(1, "#FF4B6A");
+            pen.globalCompositeOperation = "destination-out";
+            fill(2, "#000");
+            cover.classList.add("is-drawn");
+            logo.style.scale = 1 - easeOut(p / .3);
+            // The page behind starts to move as the hole opens.
+            if (pose[2].scale > 0) root.classList.remove("is-intro");
+        }
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+}
+const cover = document.querySelector(".o-cover");
+if (cover && getComputedStyle(cover).display !== "none") {
+    // Someone who comes back to a place further down the page should not wait.
+    if (scrollY > 4) cover.remove(); else intro(cover);
 }

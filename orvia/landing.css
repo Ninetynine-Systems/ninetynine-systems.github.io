@@ -23,6 +23,7 @@
   --o-hot: #ff9caf; /* the highlighted word on dark boxes, as in the video subtitles */
   --o-rule: #e7d5d9;
   --o-ease: cubic-bezier(.16, 1, .3, 1);
+  --o-header: 48.25px; /* the height of the shared site header */
   --o-font: Archivo, "Inter Variable", system-ui, sans-serif;
   overflow: clip;
   background: var(--o-page);
@@ -99,7 +100,14 @@
 
 /* Hero: the phone in the centre with "Grows" and "with you." on each side. The h1 is
    display: contents so its two halves can sit in the grid around the phone. */
-.o-hero { overflow: hidden; padding-block: 32px clamp(120px, 13vw, 190px); }
+/* It fills the first screen exactly: the height left under the site header. The phone
+   shrinks on a short screen so the words and the phone always fit. */
+.o-hero {
+  --hero-rest: 330px; /* the header, the brand line, the gaps and the bottom space */
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+  min-height: calc(100svh - var(--o-header)); padding-block: 24px clamp(96px, 11vw, 150px);
+}
+.o-hero .o-phone { width: clamp(150px, (100svh - var(--hero-rest)) * .5625, 280px); }
 .o-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px clamp(16px, 3vw, 48px); align-items: center; }
 .o-hero__brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
 .o-hero__brand .o-mark { width: 36px; }
@@ -114,6 +122,29 @@
 .o-hero__large path:nth-child(1) { fill: #7a1433; }
 .o-hero__large path:nth-child(2) { fill: #a3254a; }
 .o-hero__large path:nth-child(3) { fill: #b23a5a; }
+
+/* The start of the page, as in the app: a plain screen in the system's light or dark colour,
+   the logo pops in, then the logo's shapes grow from the centre and open onto the page.
+   landing.js draws it. It shows only when script runs and motion is welcome, never when the
+   address points into the page, and it leaves by itself if the script never arrives. */
+.o-cover { display: none; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .o-cover { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; background: var(--o-page); pointer-events: none; animation: o-cover-out .4s 6s forwards; }
+  :root:has(:target) .o-cover { display: none; }
+  .o-cover.is-drawn { background: none; animation: none; }
+  .o-cover canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .o-cover__logo { position: relative; width: 104px; }
+  /* What the opening reveals: the phone and the brand settle, the large logo grows, the words rise. */
+  .has-motion .o-hero .o-phone, .has-motion .o-hero__brand { transition: opacity .5s, transform .9s var(--o-ease); }
+  .has-motion .o-hero__large { transition: scale 1.3s var(--o-ease); }
+  .is-intro .o-hero .o-phone, .is-intro .o-hero__brand { opacity: 0; transform: translateY(28px) scale(.96); }
+  .is-intro .o-hero__large { scale: .55; }
+  .has-motion.is-intro .o-hero [data-rise] .o-word > span { transform: translateY(112%) rotate(5deg); }
+}
+@media (prefers-color-scheme: dark) {
+  .o-cover { background: #1a1015; }
+}
+@keyframes o-cover-out { to { opacity: 0; visibility: hidden; } }
 
 /* The second screen: what Orvia is in one sentence, the one action, and the way into the sections. */
 .o-intro { padding-block: clamp(96px, 12vw, 170px) clamp(72px, 9vw, 130px); }
@@ -203,6 +234,9 @@
   .o-hero__right { margin-top: -12px; }
   .o-hero__grid .o-phone { margin-block: 16px; }
   .o-hero__large { top: 40%; }
+  .o-hero { --hero-rest: 390px; padding-bottom: clamp(72px, 16vw, 110px); }
+  .o-hero__grid { gap: 8px; }
+  .o-hero__title > span { font-size: clamp(44px, 13vw, 64px); }
   .o-show--flip .o-phone { order: 0; }
   .orvia .o-privacy__list { grid-template-columns: minmax(0, 1fr); }
   .o-close__mark { top: auto; right: -30vw; bottom: -40vw; width: 90vw; translate: none; opacity: .5; }
