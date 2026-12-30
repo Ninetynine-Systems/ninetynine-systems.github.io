@@ -168,19 +168,13 @@
 @keyframes o-travel { 0% { transform: none; opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateY(50px); opacity: 0; } }
 @keyframes o-pop { 0%, 55%, 100% { transform: none; } 70% { transform: scale(1.12); } }
 
-/* Three plain facts */
-.o-facts { padding-block: clamp(72px, 9vw, 130px) clamp(56px, 7vw, 96px); }
-.orvia .o-facts__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
-.o-facts__list li { padding-top: 20px; border-top: 3px solid var(--o-ink); }
-.orvia .o-facts h3 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
-.o-facts__list p { margin-top: 8px; color: var(--o-quiet); }
-
-/* Google account and privacy: plain reading text. */
-.o-google { padding-block: clamp(56px, 7vw, 96px) clamp(72px, 9vw, 130px); }
-.o-google__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; }
-.orvia .o-google h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; }
-.o-google__text { display: grid; gap: 16px; max-width: 62ch; }
-.orvia .o-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; font-weight: 700; }
+/* Privacy: four plain promises, then the policy links. */
+.o-privacy { padding-block: clamp(72px, 9vw, 130px); scroll-margin-top: 40px; }
+.orvia .o-privacy__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; margin-top: 40px; }
+.o-privacy__list li { padding-top: 20px; border-top: 3px solid var(--o-ink); }
+.orvia .o-privacy h3 { font-size: 24px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+.o-privacy__list p { max-width: 52ch; margin-top: 8px; color: var(--b-quiet); }
+.orvia .o-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 36px; font-weight: 700; }
 .o-links a { display: inline-block; padding-block: 10px; }
 
 /* Closing band in wine, with the logo turning in the corner. */
@@ -191,11 +185,11 @@
 .orvia .o-button--cream:hover { background: #fff; color: var(--o-wine); }
 
 @media (max-width: 800px) {
-  .o-hero__grid, .o-show__grid, .o-show--flip .o-show__grid, .o-build__grid, .o-google__grid { grid-template-columns: minmax(0, 1fr); }
+  .o-hero__grid, .o-show__grid, .o-show--flip .o-show__grid, .o-build__grid { grid-template-columns: minmax(0, 1fr); }
   .o-phone { justify-self: center; }
   .o-show--flip .o-phone { order: 0; }
   .o-hero__large { right: -40vw; bottom: -6%; width: 130vw; }
-  .orvia .o-facts__list { grid-template-columns: minmax(0, 1fr); }
+  .orvia .o-privacy__list { grid-template-columns: minmax(0, 1fr); }
   .o-close__mark { top: auto; right: -30vw; bottom: -40vw; width: 90vw; translate: none; opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce) {
