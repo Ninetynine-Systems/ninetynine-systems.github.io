@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orvia — ninetynine.systems LLC</title>
-  <meta name="description" content="Orvia is a personal assistant and a Home screen for Android. It remembers what you tell it, reminds you, plans your week and checks in by itself.">
+  <meta name="description" content="Orvia is a Home screen for Android with live widgets, an assistant that remembers, and apps you can change or build yourself.">
   <link rel="canonical" href="https://ninetynine.systems/orvia/">
   <link rel="icon" href="/orvia/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/orvia/favicon.svg" type="image/svg+xml" sizes="any">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/orvia/landing.css">
   <meta name="theme-color" content="#fffaf8">
   <meta property="og:title" content="Meet Orvia">
-  <meta property="og:description" content="An assistant that grows with you. A personal assistant and a Home screen for Android.">
+  <meta property="og:description" content="A Home screen and an assistant that grow with you, with live widgets and apps you can change or build yourself.">
   <meta property="og:image" content="https://ninetynine.systems/orvia/icon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/orvia/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/orvia/icon-192.png">
@@ -27,7 +27,7 @@
     "name": "Orvia",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "Android",
-    "description": "Orvia is a personal assistant and a Home screen for Android. It remembers what you tell it, reminds you, plans your week and checks in by itself.",
+    "description": "Orvia is a Home screen for Android with live widgets, an assistant that remembers, and apps you can change or build yourself.",
     "url": "https://ninetynine.systems/orvia/",
     "publisher": { "@type": "Organization", "name": "ninetynine.systems LLC", "url": "https://ninetynine.systems/" }
   }
@@ -44,32 +44,82 @@
   </header>
 
   <main id="main" class="orvia">
-    <section class="o-hero" id="hero">
+    <section class="o-band o-band--wine o-hero" id="hero">
       <i class="o-mark o-hero__large" id="hero-large"></i>
       <div class="o-shell o-hero__grid">
         <div>
           <i class="o-mark o-hero__small" id="hero-small"></i>
           <h1 id="hero-title">Meet Orvia.</h1>
-          <p class="o-hero__line" id="hero-line">An assistant that grows with you.</p>
-          <p class="o-hero__about">Orvia is a personal assistant and a Home screen for Android. It remembers what you tell it, reminds you, plans your week and checks in by itself.</p>
+          <p class="o-hero__line" id="hero-line">A Home screen and an assistant that grow with you.</p>
+          <p class="o-hero__about">Orvia is a Home screen for Android with live widgets, an assistant that remembers, and apps you can change or build yourself.</p>
           <div class="o-actions">
-            <a class="o-button" href="mailto:sazid@ninetynine.systems?subject=Orvia%20early%20access">Ask for early access</a>
+            <a class="o-button o-button--cream" href="mailto:sazid@ninetynine.systems?subject=Orvia%20early%20access">Ask for early access</a>
             <span class="o-status">Coming soon to Google Play</span>
           </div>
+          <ul class="o-jump" aria-label="On this page">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#widgets">Live widgets</a></li>
+            <li><a href="#assistant">Assistant</a></li>
+            <li><a href="#apps">Apps</a></li>
+            <li><a href="#build">Build with AI</a></li>
+          </ul>
         </div>
         <figure class="o-phone">
-          <video muted playsinline loop preload="metadata" width="720" height="1280" poster="/assets/video/orvia/meet-orvia.jpg" src="/assets/video/orvia/meet-orvia.mp4" aria-label="Video with no sound: Orvia answers a question, sets a reminder, plans a week of dinners and changes an app when asked"></video>
+          <video muted playsinline loop preload="metadata" width="720" height="1280" poster="/assets/video/orvia/meet-orvia.jpg" src="/assets/video/orvia/meet-orvia.mp4" aria-label="Video with no sound: Orvia answers a question, sets a reminder, plans a week of dinners, changes an app when asked and shows its Home screen"></video>
           <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
         </figure>
       </div>
     </section>
 
-    <section class="o-show" id="assistant" aria-labelledby="assistant-title">
+    <section class="o-band o-band--rose o-show o-show--flip" id="home" aria-labelledby="home-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <div class="o-shell o-show__grid">
+        <div>
+          <p class="o-kicker">Home</p>
+          <h2 id="home-title" data-rise>It is your <em>Home screen</em>.</h2>
+          <p class="o-show__lede">Pages, search, folders and colors. Set it up the way you think.</p>
+          <ul class="o-lines">
+            <li><button class="o-sub" type="button" aria-pressed="true" data-video="style">Colors <em>you</em> pick.</button><p>Five colors and your own spacing. Your whole Home changes with one tap.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="pages"><em>Pages</em> you set up.</button><p>Add as many pages as you like. Even an app can be a page you swipe to.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="arrange">Hold, drag, <em>drop</em>.</button><p>Move things, drop one on another to make a folder, and undo if it lands in the wrong place.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="spotlight">Typos? <em>Still</em> found.</button><p>Search from Home finds any app, even when you spell it wrong.</p></li>
+          </ul>
+        </div>
+        <figure class="o-phone">
+          <video muted playsinline loop preload="none" width="720" height="1280" poster="/assets/video/orvia/style.jpg" src="/assets/video/orvia/style.mp4" aria-label="Video with no sound: Colors you pick."></video>
+          <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="o-band o-band--cream o-show" id="widgets" aria-labelledby="widgets-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <div class="o-shell o-show__grid">
+        <div>
+          <p class="o-kicker">Live widgets</p>
+          <h2 id="widgets-title" data-rise>Widgets that are <em>alive</em>.</h2>
+          <p class="o-show__lede">A widget in Orvia is a small app on your Home. It moves, and it answers your touch.</p>
+          <ul class="o-lines">
+            <li><button class="o-sub" type="button" aria-pressed="true" data-video="widgets" data-at="2">One tap, <em>one glass</em>.</button><p>Count your water without opening anything. The widget fills as you tap.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="widgets" data-at="8.5">Keep your <em>streak</em> going.</button><p>Habits, the moon and the clock update by themselves, right on Home.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="widgets" data-at="19.8"><em>Stack</em> two.</button><p>Put widgets on top of each other and swipe through them.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="widgets" data-at="29">Make it <em>any size</em>.</button><p>Drag a corner. The widget redraws itself to fit.</p></li>
+          </ul>
+        </div>
+        <figure class="o-phone">
+          <video muted playsinline loop preload="none" width="720" height="1280" poster="/assets/video/orvia/widgets.jpg" src="/assets/video/orvia/widgets.mp4" aria-label="Video with no sound: One tap, one glass."></video>
+          <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="o-band o-band--wine o-show o-show--flip" id="assistant" aria-labelledby="assistant-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
       <div class="o-shell o-show__grid">
         <div>
           <p class="o-kicker">The assistant</p>
           <h2 id="assistant-title" data-rise>Tell it once. <em>It remembers.</em></h2>
-          <p class="o-show__lede">One chat that keeps up with you. Pick a line to watch it on a real phone.</p>
+          <p class="o-show__lede">One chat that keeps up with you, and writes first when something matters.</p>
           <ul class="o-lines">
             <li><button class="o-sub" type="button" aria-pressed="true" data-video="one-chat">It <em>notes</em> the allergy.</button><p>Mention a peanut allergy once. Days later, at the restaurant, Orvia still knows what you should not order.</p></li>
             <li><button class="o-sub" type="button" aria-pressed="false" data-video="habits">It <em>reminds</em> you.</button><p>Ask for a morning routine or a reminder in your own words. Orvia sets it and checks in on time.</p></li>
@@ -85,27 +135,8 @@
       </div>
     </section>
 
-    <section class="o-show o-show--flip" id="home" aria-labelledby="home-title">
-      <div class="o-shell o-show__grid">
-        <div>
-          <p class="o-kicker">Home</p>
-          <h2 id="home-title" data-rise>It is your <em>Home screen</em> too.</h2>
-          <p class="o-show__lede">Widgets, pages, search and colors. Set it up the way you think.</p>
-          <ul class="o-lines">
-            <li><button class="o-sub" type="button" aria-pressed="true" data-video="style">Colors <em>you</em> pick.</button><p>Five colors and your own spacing. Your whole Home changes with one tap.</p></li>
-            <li><button class="o-sub" type="button" aria-pressed="false" data-video="pages"><em>Pages</em> you set up.</button><p>Add as many pages as you like. Even an app can be a page you swipe to.</p></li>
-            <li><button class="o-sub" type="button" aria-pressed="false" data-video="arrange">Hold, drag, <em>drop</em>.</button><p>Move things, drop one on another to make a folder, and undo if it lands in the wrong place.</p></li>
-            <li><button class="o-sub" type="button" aria-pressed="false" data-video="spotlight">Typos? <em>Still</em> found.</button><p>Search from Home finds any app, even when you spell it wrong.</p></li>
-          </ul>
-        </div>
-        <figure class="o-phone">
-          <video muted playsinline loop preload="none" width="720" height="1280" poster="/assets/video/orvia/style.jpg" src="/assets/video/orvia/style.mp4" aria-label="Video with no sound: Colors you pick."></video>
-          <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
-        </figure>
-      </div>
-    </section>
-
-    <section class="o-show" id="apps" aria-labelledby="apps-title">
+    <section class="o-band o-band--rose o-show" id="apps" aria-labelledby="apps-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
       <div class="o-shell o-show__grid">
         <div>
           <p class="o-kicker">Apps</p>
@@ -125,7 +156,46 @@
       </div>
     </section>
 
-    <section class="o-facts" aria-labelledby="facts-title">
+    <section class="o-band o-band--cream o-build" id="build" aria-labelledby="build-title">
+      <i class="o-mark o-edge" data-mark="assistant" data-speed=".25"></i>
+      <div class="o-shell o-build__grid">
+        <div>
+          <p class="o-kicker">Build with AI</p>
+          <h2 id="build-title" data-rise>Build apps with <em>Claude</em>, <em>ChatGPT</em> or any coding AI.</h2>
+          <p class="o-show__lede">Orvia keeps your apps, files and Home in one folder, and syncs that folder with Git. Any tool that can work with a Git repository can build for your phone.</p>
+          <ol class="o-steps">
+            <li><strong>Turn on sync.</strong> Orvia puts your folder in your own private Git repository.</li>
+            <li><strong>Ask your coding AI.</strong> It opens the repository and writes the app in HTML, CSS and JavaScript.</li>
+            <li><strong>Sync again.</strong> The app arrives on your phone, as a page, a widget or both.</li>
+          </ol>
+          <p class="o-build__note">You do not need to code or have a Git account to use Orvia. This is for when you want more.</p>
+        </div>
+        <div class="o-flow" role="img" aria-label="Diagram: Claude, ChatGPT or another coding AI writes an app into your private Git repository called my-orvia. Sync brings the app to Orvia on your phone.">
+          <div class="o-flow__node">
+            <p class="o-flow__label">Your coding AI</p>
+            <p class="o-flow__chips"><span>Claude</span><span>ChatGPT</span><span>and others</span></p>
+          </div>
+          <div class="o-flow__pipe"><i></i><i></i><i></i><span>writes the app</span></div>
+          <div class="o-flow__node o-flow__node--repo">
+            <p class="o-flow__label">Your private Git repository</p>
+            <pre class="o-flow__tree">my-orvia/
+  apps/
+    water/
+      manifest.json
+      index.html   <b>new</b>
+  files/</pre>
+          </div>
+          <div class="o-flow__pipe"><i></i><i></i><i></i><span>sync</span></div>
+          <div class="o-flow__node o-flow__node--phone">
+            <p class="o-flow__label">Orvia on your phone</p>
+            <p class="o-flow__tiles"><span></span><span></span><span></span><span class="o-flow__new">Water</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-band o-band--paper o-facts" aria-labelledby="facts-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
       <div class="o-shell">
         <h2 id="facts-title" data-rise>Free to use. <em>Yours</em> to change.</h2>
         <ul class="o-facts__list">
@@ -136,7 +206,7 @@
       </div>
     </section>
 
-    <section class="o-google" id="google" aria-labelledby="google-title">
+    <section class="o-band o-band--blush o-google" id="google" aria-labelledby="google-title">
       <div class="o-shell o-google__grid">
         <div>
           <p class="o-kicker">Privacy</p>
@@ -157,7 +227,8 @@
       </div>
     </section>
 
-    <section class="o-close" aria-labelledby="close-title">
+    <section class="o-band o-band--wine o-close" aria-labelledby="close-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
       <i class="o-mark o-close__mark" data-mark="app" data-speed=".5"></i>
       <div class="o-shell">
         <h2 id="close-title" data-rise>Orvia. Grows with you.</h2>

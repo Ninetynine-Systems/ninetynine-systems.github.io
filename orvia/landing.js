@@ -126,19 +126,33 @@ for (const video of document.querySelectorAll(".o-phone video")) {
     seen.observe(video);
 }
 
-// A subtitle line chooses the video on the phone beside it.
+// A subtitle line chooses the video on the phone beside it. A line with data-at is a chapter
+// of one video: it jumps to that second, and the lines follow the video as it plays.
 for (const show of document.querySelectorAll(".o-show")) {
     const lines = [...show.querySelectorAll(".o-sub")];
     const video = show.querySelector("video");
+    const press = line => lines.forEach(other => other.setAttribute("aria-pressed", String(other === line)));
     for (const line of lines) line.addEventListener("click", () => {
-        for (const other of lines) other.setAttribute("aria-pressed", String(other === line));
+        press(line);
         const file = `/assets/video/orvia/${line.dataset.video}`;
-        video.poster = `${file}.jpg`;
-        video.src = `${file}.mp4`;
+        if (!video.getAttribute("src").startsWith(file + ".")) {
+            video.poster = `${file}.jpg`;
+            video.src = `${file}.mp4`;
+        }
         video.setAttribute("aria-label", `Video with no sound: ${line.textContent}`);
+        if (line.dataset.at) {
+            const seek = () => { video.currentTime = Number(line.dataset.at); };
+            if (video.readyState) seek(); else video.addEventListener("loadedmetadata", seek, { once: true });
+            if (still.matches) video.load();
+        }
         video._held = false;
         // On a narrow screen the phone is below the lines, so bring it into view.
         if (!video._near) video.parentElement.scrollIntoView({ block: "center", behavior: still.matches ? "auto" : "smooth" });
         if (!still.matches) video.play().catch(() => {});
+    });
+    const chapters = lines.filter(line => line.dataset.at);
+    if (chapters.length) video.addEventListener("timeupdate", () => {
+        const now = chapters.findLast(line => Number(line.dataset.at) <= video.currentTime + .2) ?? chapters[0];
+        if (now.getAttribute("aria-pressed") !== "true") press(now);
     });
 }
