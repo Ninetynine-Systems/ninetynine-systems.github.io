@@ -99,7 +99,7 @@
 
 /* Hero: the phone in the centre with "Grows" and "with you." on each side. The h1 is
    display: contents so its two halves can sit in the grid around the phone. */
-.o-hero { overflow: hidden; padding-block: 32px clamp(96px, 11vw, 150px); }
+.o-hero { overflow: hidden; padding-block: 32px clamp(120px, 13vw, 190px); }
 .o-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px clamp(16px, 3vw, 48px); align-items: center; }
 .o-hero__brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
 .o-hero__brand .o-mark { width: 36px; }
@@ -114,11 +114,15 @@
 .o-hero__large path:nth-child(1) { fill: #7a1433; }
 .o-hero__large path:nth-child(2) { fill: #a3254a; }
 .o-hero__large path:nth-child(3) { fill: #b23a5a; }
-.o-hero__foot { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 46ch) auto; justify-content: space-between; align-items: end; gap: 24px; }
-.o-hero__foot .o-actions { margin-top: 0; }
-.orvia .o-jump { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.orvia .o-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--b-off); font-weight: 700; font-size: 15px; text-decoration: none; }
-.orvia .o-jump a:hover { background: rgb(255 239 234 / 30%); }
+
+/* The second screen: what Orvia is in one sentence, the one action, and the way into the sections. */
+.o-intro { padding-block: clamp(96px, 12vw, 170px) clamp(72px, 9vw, 130px); }
+.o-intro__grid { display: grid; gap: 40px; }
+.orvia .o-intro h2 { max-width: 22ch; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.06; }
+.o-intro .o-actions { margin-top: 0; }
+.orvia .o-jump { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 32px; border-top: 3px solid var(--o-ink); }
+.orvia .o-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--b-off); color: var(--b-off-fg); font-weight: 700; font-size: 15px; text-decoration: none; }
+.orvia .o-jump a:hover { background: var(--o-ink); }
 
 /* A heading, the subtitle lines and a phone. A line chooses the video. */
 .o-show, .o-build { padding-block: clamp(72px, 9vw, 130px); scroll-margin-top: 40px; }
@@ -198,8 +202,6 @@
   .o-hero__left { text-align: center; }
   .o-hero__right { margin-top: -12px; }
   .o-hero__grid .o-phone { margin-block: 16px; }
-  .o-hero__foot { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .o-hero__foot .o-actions { justify-content: center; }
   .o-hero__large { top: 40%; }
   .o-show--flip .o-phone { order: 0; }
   .orvia .o-privacy__list { grid-template-columns: minmax(0, 1fr); }
