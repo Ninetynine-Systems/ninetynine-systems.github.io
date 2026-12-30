@@ -1,0 +1,146 @@
+/* Orvia landing page. The video title card as a page: light paper, left-set words that rise,
+   the large logo growing from the corner, and the dark subtitle boxes as the controls.
+   Colours come from the app artwork and the video title cards. Everything is scoped to
+   .orvia so the shared site header and footer keep the plain site look. */
+@font-face {
+  font-family: Archivo;
+  src: url("/orvia/fonts/archivo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.orvia {
+  --o-page: #fffaf8;
+  --o-blush: #fff3ef;
+  --o-cream: #ffefea;
+  --o-ink: #2d1b23;
+  --o-quiet: #654b55;
+  --o-wine: #911b3e;
+  --o-wine-deep: #751332;
+  --o-rose: #ff4b6a;
+  --o-rose-text: #d6224a; /* the rose, dark enough to read on the page colour */
+  --o-hot: #ff9caf; /* the highlighted word on dark boxes, as in the video subtitles */
+  --o-rule: #e7d5d9;
+  --o-ease: cubic-bezier(.16, 1, .3, 1);
+  --o-font: Archivo, "Inter Variable", system-ui, sans-serif;
+  overflow: clip;
+  background: var(--o-page);
+  color: var(--o-ink);
+  font: 500 17px/1.5 var(--o-font);
+}
+.orvia h1, .orvia h2, .orvia h3, .orvia p, .orvia ul { margin: 0; }
+.orvia ul { padding: 0; list-style: none; }
+.orvia h1, .orvia h2 { font-weight: 800; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
+.orvia h2 { font-size: clamp(38px, 5.6vw, 76px); }
+.orvia h2 em, .o-sub em { font-style: normal; }
+.orvia h2 em { color: var(--o-rose-text); }
+.orvia a { color: var(--o-wine); }
+.orvia :focus-visible { outline: 3px solid var(--o-wine); outline-offset: 3px; border-radius: 6px; }
+.o-shell { position: relative; width: min(100% - 40px, 1120px); margin-inline: auto; }
+.o-kicker { margin-bottom: 16px; color: var(--o-wine); font-weight: 700; }
+
+/* The moving logo. landing.js puts the SVG inside. */
+.o-mark { display: block; aspect-ratio: 1; pointer-events: none; }
+.o-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Words rise from under their own line, as in the video titles. Without script, or when
+   the person prefers less motion, the words simply stand. */
+.o-word { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .04em .14em; margin: -.06em -.04em -.14em; }
+.o-word > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion [data-rise] .o-word > span { transform: translateY(112%) rotate(5deg); transition: transform .62s var(--o-ease); transition-delay: calc(var(--i) * 45ms); }
+  .has-motion [data-rise].is-seen .o-word > span { transform: none; }
+}
+
+.o-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+.orvia .o-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+  border-radius: 24px; background: var(--o-wine); color: #fff; font-weight: 700; line-height: 1; text-decoration: none;
+}
+.orvia .o-button:hover { background: var(--o-wine-deep); color: #fff; }
+.o-status { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; color: var(--o-quiet); }
+.o-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--o-rose); }
+
+/* A phone that plays one of the product videos. */
+.o-phone {
+  position: relative; width: 320px; max-width: 100%; aspect-ratio: 9 / 16; margin: 0; padding: 8px;
+  border-radius: 40px; background: var(--o-ink); box-shadow: 0 30px 60px -20px rgb(45 27 35 / 35%);
+}
+.o-phone video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 32px; background: var(--o-blush); }
+.o-phone__toggle {
+  position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: rgb(45 27 35 / 85%); cursor: pointer;
+}
+/* Two bars while it plays, a triangle while it is paused. */
+.o-phone__toggle::before { content: ""; width: 12px; height: 14px; border-inline: 4px solid #fff; }
+.o-phone__toggle[aria-pressed="true"]::before { width: 0; height: 0; margin-left: 3px; border: 8px solid transparent; border-right: 0; border-left: 13px solid #fff; }
+.orvia .o-phone__toggle:focus-visible { outline-color: #fff; border-radius: 50%; }
+
+/* Hero */
+.o-hero { position: relative; overflow: hidden; padding-block: clamp(40px, 6vw, 80px); }
+.o-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+.o-hero__small { width: 72px; margin-bottom: 28px; }
+.orvia h1 { font-size: clamp(54px, 9.6vw, 132px); }
+.o-hero__line { margin-top: 20px; color: var(--o-quiet); font-size: clamp(22px, 2.6vw, 32px); line-height: 1.25; }
+.orvia .o-hero__about { max-width: 46ch; margin-top: 28px; color: var(--o-quiet); }
+/* The large logo sits half off the corner, behind the phone. */
+.o-hero__large { position: absolute; right: -12vw; bottom: -30%; width: clamp(420px, 60vw, 860px); }
+
+/* A heading, the subtitle lines and a phone. A line chooses the video. */
+.o-show { padding-block: clamp(64px, 8vw, 120px); }
+.o-show:nth-of-type(even) { background: var(--o-blush); }
+.o-show__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.o-show--flip .o-show__grid { grid-template-columns: auto minmax(0, 1fr); }
+.o-show--flip .o-phone { order: -1; }
+.orvia .o-show__lede { max-width: 44ch; margin-top: 20px; color: var(--o-quiet); }
+.orvia .o-lines { display: grid; gap: 12px; margin-top: 28px; }
+.o-sub {
+  display: inline-block; min-height: 48px; padding: 12px 20px; border: 0; border-radius: 16px; background: var(--o-ink); color: #fff;
+  font: 700 20px/1.16 var(--o-font); letter-spacing: -.01em; text-align: left; cursor: pointer;
+  transition: background-color .2s, transform .3s var(--o-ease);
+}
+.o-sub em { color: var(--o-hot); }
+.o-lines p { max-width: 44ch; margin-top: 8px; color: var(--o-quiet); font-size: 16px; }
+/* With script, only the chosen line is dark and shows its sentence. */
+.has-motion .o-sub[aria-pressed="false"] { background: #7d6a72; }
+.has-motion .o-sub[aria-pressed="false"]:hover { background: #5e4a53; }
+.has-motion .o-sub[aria-pressed="false"] em { color: #ffd3dc; }
+.has-motion .o-sub[aria-pressed="false"] + p { display: none; }
+.has-motion .o-sub[aria-pressed="true"] { transform: translateX(12px); }
+.has-motion .o-sub[aria-pressed="true"] + p { margin-left: 12px; }
+
+/* Three plain facts */
+.o-facts { padding-block: clamp(64px, 8vw, 120px); }
+.orvia .o-facts__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.o-facts__list li { padding-top: 20px; border-top: 3px solid var(--o-ink); }
+.orvia .o-facts h3 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+.o-facts__list p { margin-top: 8px; color: var(--o-quiet); }
+
+/* Google account and privacy: plain reading text. */
+.o-google { padding-block: clamp(56px, 7vw, 96px); background: var(--o-blush); }
+.o-google__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; }
+.orvia .o-google h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; }
+.o-google__text { display: grid; gap: 16px; max-width: 62ch; }
+.orvia .o-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; font-weight: 700; }
+.o-links a { display: inline-block; padding-block: 10px; }
+
+/* Closing band in wine, with the logo turning in the corner. */
+.o-close { position: relative; overflow: hidden; padding-block: clamp(72px, 10vw, 140px); background: var(--o-wine); color: var(--o-cream); }
+.o-close__mark { position: absolute; right: -8vw; top: 50%; width: clamp(320px, 46vw, 640px); translate: 0 -50%; }
+.orvia .o-close h2 { max-width: 12ch; font-size: clamp(48px, 8vw, 112px); color: var(--o-cream); }
+.orvia .o-button--cream { background: var(--o-cream); color: var(--o-wine); }
+.orvia .o-button--cream:hover { background: #fff; color: var(--o-wine); }
+.o-close .o-status { color: var(--o-cream); }
+.orvia .o-close :focus-visible { outline-color: var(--o-cream); }
+
+@media (max-width: 800px) {
+  .o-hero__grid, .o-show__grid, .o-show--flip .o-show__grid, .o-google__grid { grid-template-columns: minmax(0, 1fr); }
+  .o-phone { justify-self: center; }
+  .o-show--flip .o-phone { order: 0; }
+  .o-hero__large { right: -40vw; bottom: -6%; width: 130vw; }
+  .orvia .o-facts__list { grid-template-columns: minmax(0, 1fr); }
+  .o-close__mark { top: auto; right: -30vw; bottom: -40vw; width: 90vw; translate: none; opacity: .5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .o-sub { transition: none; }
+}
