@@ -1,7 +1,7 @@
 // Orvia landing page: the moving logo, rising words and videos that play only while seen.
 // One clock drives everything on screen. It stops when nothing shows, when the tab is
 // hidden and when the person prefers less motion. The page reads fully without this file.
-import { createMark, introPose, markPose, marks } from "./orvia-motion.mjs";
+import { createMark, markPose, marks } from "./orvia-motion.mjs";
 
 document.documentElement.classList.add("has-motion");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -74,27 +74,6 @@ function mountMark(element, shape) {
     const mark = createMark(shape);
     element.append(mark.svg);
     return mark;
-}
-
-// The hero plays the video intro once: the small logo pops in, the words rise and the
-// large logo grows from the corner. After that both logos keep turning.
-{
-    const small = mountMark(document.getElementById("hero-small"));
-    const large = mountMark(document.getElementById("hero-large"));
-    const title = splitWords(document.getElementById("hero-title"));
-    const line = splitWords(document.getElementById("hero-line"));
-    const place = (words, pose) => words.forEach((word, i) => {
-        const { y, rotate } = pose(i);
-        word.style.transform = `translateY(${y}%) rotate(${rotate}deg)`;
-    });
-    animate(document.getElementById("hero"), t => {
-        // With less motion, show the intro's last frame.
-        const pose = introPose(still.matches ? 3 : t - .3);
-        small.draw(pose.small);
-        large.draw(pose.large);
-        place(title, pose.title);
-        place(line, pose.line);
-    });
 }
 
 // <i class="o-mark" data-mark="app" data-speed=".5">

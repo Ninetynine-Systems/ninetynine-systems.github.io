@@ -97,20 +97,26 @@
 .o-phone__toggle[aria-pressed="true"]::before { width: 0; height: 0; margin-left: 3px; border: 8px solid transparent; border-right: 0; border-left: 13px solid #fff; }
 .orvia .o-phone__toggle:focus-visible { outline-color: #fff; border-radius: 50%; }
 
-/* Hero */
-.o-hero { overflow: hidden; padding-block: clamp(40px, 6vw, 80px) clamp(72px, 9vw, 130px); }
-.o-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
-.o-hero__small { width: 72px; margin-bottom: 28px; }
-.orvia h1 { font-size: clamp(54px, 9.6vw, 132px); }
-.o-hero__line { max-width: 30ch; margin-top: 20px; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.25; }
-.orvia .o-hero__about { max-width: 46ch; margin-top: 24px; }
-/* The large logo sits half off the corner, behind the phone, in tones of the band's wine
-   so the cream words stay readable where they cross it. */
-.o-hero__large { position: absolute; right: -12vw; bottom: -30%; width: clamp(420px, 60vw, 860px); }
+/* Hero: the phone in the centre with "Grows" and "with you." on each side. The h1 is
+   display: contents so its two halves can sit in the grid around the phone. */
+.o-hero { overflow: hidden; padding-block: 32px clamp(96px, 11vw, 150px); }
+.o-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px clamp(16px, 3vw, 48px); align-items: center; }
+.o-hero__brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.o-hero__brand .o-mark { width: 36px; }
+.orvia .o-hero__title { display: contents; }
+.o-hero__title > span { grid-row: 2; font-size: clamp(52px, 7.6vw, 104px); }
+.o-hero__left { grid-column: 1; text-align: right; }
+.o-hero__grid .o-phone { grid-column: 2; grid-row: 2; }
+.o-hero__right { grid-column: 3; }
+/* The large logo turns behind the phone, in tones of the band's wine so the cream words
+   stay readable where they cross it. */
+.o-hero__large { position: absolute; left: 50%; top: 44%; width: min(150vw, 820px); translate: -50% -50%; }
 .o-hero__large path:nth-child(1) { fill: #7a1433; }
 .o-hero__large path:nth-child(2) { fill: #a3254a; }
 .o-hero__large path:nth-child(3) { fill: #b23a5a; }
-.orvia .o-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.o-hero__foot { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 46ch) auto; justify-content: space-between; align-items: end; gap: 24px; }
+.o-hero__foot .o-actions { margin-top: 0; }
+.orvia .o-jump { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .orvia .o-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--b-off); font-weight: 700; font-size: 15px; text-decoration: none; }
 .orvia .o-jump a:hover { background: rgb(255 239 234 / 30%); }
 
@@ -187,8 +193,15 @@
 @media (max-width: 800px) {
   .o-hero__grid, .o-show__grid, .o-show--flip .o-show__grid, .o-build__grid { grid-template-columns: minmax(0, 1fr); }
   .o-phone { justify-self: center; }
+  .o-hero__grid { justify-items: center; gap: 16px; text-align: center; }
+  .o-hero__title > span, .o-hero__grid .o-phone { grid-column: 1; grid-row: auto; }
+  .o-hero__left { text-align: center; }
+  .o-hero__right { margin-top: -12px; }
+  .o-hero__grid .o-phone { margin-block: 16px; }
+  .o-hero__foot { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .o-hero__foot .o-actions { justify-content: center; }
+  .o-hero__large { top: 40%; }
   .o-show--flip .o-phone { order: 0; }
-  .o-hero__large { right: -40vw; bottom: -6%; width: 130vw; }
   .orvia .o-privacy__list { grid-template-columns: minmax(0, 1fr); }
   .o-close__mark { top: auto; right: -30vw; bottom: -40vw; width: 90vw; translate: none; opacity: .5; }
 }
