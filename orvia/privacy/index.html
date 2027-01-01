@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orvia privacy policy — ninetynine.systems LLC</title>
-  <meta name="description" content="How Orvia handles Google sign-in, subscriptions, AI requests, conversation reports, local data and deletion.">
+  <meta name="description" content="What Orvia keeps on your phone, what it sends, who receives it, and how to delete it.">
   <link rel="canonical" href="https://ninetynine.systems/orvia/privacy/">
   <link rel="icon" href="/orvia/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/orvia/favicon.svg" type="image/svg+xml" sizes="any">
@@ -24,59 +24,63 @@
   <main id="main" class="reading prose">
     <p class="eyebrow product-identity"><img src="/orvia/mark.svg" width="32" height="32" alt="">Orvia · information</p>
     <h1>Orvia privacy policy</h1>
-    <p class="effective">Updated October 11, 2026</p>
+    <p class="effective">Updated December 31, 2026</p>
 
-    <p>This policy explains how ninetynine.systems LLC handles data in the Orvia Android app and its hosted services. Contact <a href="mailto:sazid@ninetynine.systems">sazid@ninetynine.systems</a> with privacy questions.</p>
-    <p>Orvia is currently in internal testing. Features depend on your installed version. Hosted account deletion is available through the web; the Android deletion entry and response-reporting update are being prepared. Their availability is explained below.</p>
+    <h2>Who we are</h2>
+    <p>ninetynine.systems LLC makes Orvia. This policy covers the Orvia Android app and its hosted services. Write to <a href="mailto:sazid@ninetynine.systems">sazid@ninetynine.systems</a> with questions.</p>
 
     <h2>Data on your phone</h2>
-    <p>Orvia keeps conversations, bots, notes, reminders, automations, mini-apps, attachments, settings, permissions and activity counters in the app’s private storage. Saved provider, connector and login secrets use Android Keystore-backed encryption. This app data is excluded from Android backup.</p>
-    <p>Local data remains on your phone until you remove it. Deleting a hosted account does not erase your local conversations or settings. You can remove local data in Orvia, clear app storage in Android Settings, or uninstall the app.</p>
+    <p>Orvia keeps your chats, memory, reminders, files, installed Orvia apps and settings in the app’s private storage. Saved keys and sign-ins are encrypted with Android Keystore. Android backup does not include this data. It stays until you delete it in Orvia, clear the app’s storage or uninstall Orvia.</p>
 
-    <h2>Google sign-in and hosted accounts</h2>
-    <p>Google sign-in supplies an identity token, account identifier and email address. Our gateway verifies the token and creates or restores your Orvia account and session. Google sign-in is required for hosted access.</p>
-    <p>We store account and session information while your hosted account exists. Refresh-token lookup uses hashes; recoverable secrets are encrypted. Expired sessions are removed through scheduled cleanup. Application logs exclude identity, access, refresh and purchase tokens.</p>
+    <h2>Your account</h2>
+    <p>Google sign-in gives us an identity token, an account number and your email address. We use them to create your account and keep you signed in. You need an account for hosted Orvia AI and paid plans. If we invite you to early access for Google services, we also keep your email address, an optional note and the date we first saw you signed in.</p>
 
-    <h2>AI providers and connected services</h2>
-    <p>AI requests send your prompt, relevant conversation context, tool results and needed attachments to the selected provider. Hosted requests pass through our gateway to OpenRouter, which can route them to another model provider. Providers and connected services you configure separately receive the data needed for the features you request.</p>
-    <p>This data can include personal, health, financial, contact, calendar, document, image or audio information that you supply or allow a tool to use. Review the information and permissions before sending it.</p>
-    <p>Our gateway does not save ordinary prompts, media, tool arguments or tool results in its database or application logs. It stores account, usage and billing metadata to meter access, recover interrupted requests and prevent duplicate credits. Hosted provider calls include a stable account identifier derived with a secret key; it does not use your Google email as that identifier, but it is not anonymous.</p>
-    <p>OpenRouter, downstream model providers and connected services have their own retention and processing rules. Some endpoints may retain data or use it for training. We do not promise zero retention for every AI request. Read <a href="https://openrouter.ai/docs/guides/privacy/data-collection">OpenRouter’s data collection guide</a>, <a href="https://openrouter.ai/docs/guides/privacy/provider-logging">provider logging guide</a> and <a href="https://openrouter.ai/privacy/">privacy policy</a>.</p>
+    <h2>AI requests</h2>
+    <p>To answer you, Orvia sends your message and the parts of the chat, memory and files it needs to an AI model. Hosted requests go through our server to OpenRouter, which can pass them to another AI company. If you add your own provider, requests go to that provider. Our server does not save the content of ordinary requests in its database or logs. It saves usage and billing records. AI companies have their own rules. Some may keep data or use it for training. Google data has stricter rules, described below. See <a href="https://openrouter.ai/privacy/">OpenRouter’s privacy policy</a>.</p>
+    <p>Web searches send your search words to a search service.</p>
 
-    <h2>Weather</h2>
-    <p>If you set a home city or ask Orvia about the weather, the place name is looked up with Android’s built-in geocoder, which on most phones sends it to Google. The resulting coordinates, rounded to about one kilometre, are sent from your phone to MET Norway (the Norwegian Meteorological Institute) to fetch the forecast. MET Norway logs requests, including your IP address, under <a href="https://www.met.no/en/About-us/privacy">its own privacy policy</a>. Orvia does not use GPS for weather. Weather data is from MET Norway under CC BY 4.0.</p>
+    <h2>Voice messages</h2>
+    <p>If you download a voice language, voice messages in it become text on your phone. The language files come from Hugging Face, which can see your IP address. If your phone has no language yet, cannot do this, hears no words, or hears a language you did not download, the recording is sent through our server to an online speech service. You can turn this off in Settings, under Voice. If you choose your own provider for voice, recordings go to that provider.</p>
 
-    <h2>Google Play subscriptions</h2>
-    <p>Google Play handles payments. Orvia receives purchase tokens, product and plan identifiers, order and billing-period information, acknowledgement status and subscription state to grant the correct access. We associate this information with your hosted account and keep usage and allowance records. Recoverable purchase tokens are encrypted; lookup identifiers are hashed.</p>
-    <p>Orvia does not receive your card number or bank account details through the Play purchase API. Google maintains its own payment records under its policies.</p>
+    <h2>What Orvia can see</h2>
+    <p>These are optional. You turn them on, and you can turn them off in “What Orvia can see” or in Android settings.</p>
+    <p>Calendar: events from the calendars you include.</p>
+    <p>Location: your last known area, rounded to about one kilometre. When you ask something that needs it, Orvia can read your current approximate location. Orvia does not ask for your exact location. Android’s place name service, usually run by Google, can receive the location to give it a name.</p>
+    <p>Recent apps: the names of apps you opened today and when. Not what you did in them.</p>
+    <p>Orvia can also use the battery level and the type of internet connection. All of this can be sent to the AI model when it helps to answer you.</p>
 
-    <h2 id="reports">Conversation reports</h2>
-    <p>Reporting is optional. The response-reporting update lets you review and consent to sending the selected AI response text, optional reason, response/conversation references, report reference, app version and creation time to <a href="mailto:sazid@ninetynine.systems">sazid@ninetynine.systems</a>. Other messages, reasoning, tool records and attachment files are excluded. Very long answers use an explicitly labelled excerpt of up to 65,536 characters. Sensitive information in the selected text or your reason is included.</p>
-    <p>Optional: email the full conversation has separate consent. Its ZIP contains conversation metadata, current messages, reasoning, tool inputs/results and referenced attachments. It excludes deleted entries, other conversations, saved credentials and phone databases. Sensitive information you wrote or attached to the selected conversation is included. Missing or oversized data makes this full export fail rather than silently omit content; that does not block preparing the response-only report.</p>
-    <p>Open email app prepares a draft and ZIP in a compatible email app. You choose the sending account and tap Send there. The recipient can see that account’s email address, and your email app may add a signature. This path sends no ZIP to our gateway. Opening the draft does not prove that it was sent.</p>
-    <p>Prepared ZIPs stay in memory until email handoff. Orvia then makes a private cache copy and grants temporary read access to that file. Copies become eligible for cleanup after 24 hours, on startup, another handoff, reboot/update and an inexact Android alarm that can be delayed. The cache is excluded from Android backup.</p>
-    <p>Send in Orvia, when available in your installed app, submits only the selected-response report through the configured gateway. The gateway forwards it through Cloudflare Email Service to the company inbox without unpacking, saving in its database, queuing or logging its contents. If direct delivery is unavailable, the request is labelled disabled and sends or stores no report contents. Service acceptance is not proof of inbox delivery. The full conversation ZIP uses the separate email-app path.</p>
-    <p>Reports are used to investigate unsafe or offensive responses and improve safeguards. They are not sold or used for advertising. Our retention policy for company report emails, ZIPs and downloaded review copies is 30 days from receipt, using manual cleanup. Closing or reopening a review does not extend that period. You can request earlier removal with the report reference.</p>
-    <p>The company mailbox uses Zoho Mail. Zoho has a separate server recovery period that can retain removed email for another 30 days after it leaves Trash. See <a href="https://www.zoho.com/mail/help/data-deletion-policy.html">Zoho’s deletion policy</a>. Your own drafts, sent copies and email provider’s records follow their own policies. Hosted-account deletion does not automatically identify or remove emailed reports; include their references in a separate removal request.</p>
+    <h2>Connected services</h2>
+    <p>If you connect a service such as GitHub, Slack or Notion, Orvia sends it the requests you ask for. What it returns can be sent to the AI model. Each service has its own privacy policy.</p>
 
-    <h2 id="deletion">Account deletion and retention</h2>
-    <p>You can <a href="/orvia/delete-account/">request hosted-account and associated-data deletion</a> without reinstalling Orvia. The web flow requires fresh Google verification and final confirmation. Support email remains available if you cannot use it. Sending an email or opening the webpage is not confirmation that deletion has finished. The Android Accounts entry needs the upcoming app update.</p>
-    <p>The self-service flow stops and verifies future Play payments, waits for running usage to settle and removes hosted Google identity/email, sessions, usage, allowance records, subscriptions and recoverable purchase tokens. It does not issue a refund. It keeps only hashed identifiers and a deletion receipt for 180 days from acceptance to handle late billing events and repeated requests; scheduled cleanup removes these after expiry. Unlinked completed billing-event receipts expire 180 days from completion. A service outage can leave a pending request that is retried; it is not reported as completed.</p>
-    <p>Until a verified deletion request is completed, hosted account and billing records remain in the active service. Backups have a separate lifecycle, so older copies can remain after removal from the active database. We cannot currently guarantee a specific expiry date for every backup copy; contact us for the retention information relevant to your request. Google, AI providers and other services retain their own records under their policies.</p>
+    <h2>Google data (Gmail, Drive, Docs, Sheets, Calendar)</h2>
+    <p>Connecting Google services is early access, by invitation. If you connect one, Orvia reads and changes only what is needed for what you ask, such as finding a mail, writing a draft or updating a sheet. The text needed for an answer goes to the AI model. With hosted Orvia AI, it goes through our server and OpenRouter. With your own provider, it goes to that provider.</p>
+    <p>We do not sell Google data, use it for ads or use it to train general AI models. Results can stay in your chats on your phone, and in your GitHub copy if you use My Orvia. You can disconnect a service in Orvia or in your Google account. Disconnecting does not delete results that are already in your chats.</p>
+    <p>Orvia’s use of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
-    <h2>Service providers and operational records</h2>
-    <p>Google provides sign-in, Play payments and billing notifications. Cloudflare runs the gateway and database connection service. Aiven/MySQL stores hosted account and billing metadata. Zoho Mail handles company emails. OpenRouter and downstream model providers process hosted AI requests. MET Norway provides weather forecasts. Any provider or connector you add has separate terms and privacy practices.</p>
-    <p>The inspected Cloudflare configuration retains queryable Worker logs for seven days. Google billing-notification subscriptions have separate seven-day retention windows; forwarding a failed notification can extend its overall lifetime. The Google project’s default operational logs have 30-day retention and its required audit logs have 400-day retention. These are operational records, not the ordinary conversation contents described above, and do not cover every provider-held security or billing record.</p>
+    <h2>My Orvia</h2>
+    <p>You can keep a copy of your files, chats, memory and apps in a private GitHub repository that you own. GitHub then stores that copy. Deleting your Orvia account does not delete the repository. You can delete it on GitHub.</p>
 
-    <h2>Device permissions</h2>
-    <p>Permissions are requested for the related feature: microphone for voice, camera for input you start, contacts or calendar for requested lookups and changes, notifications for alerts, and Do Not Disturb access for interruption settings you request.</p>
-    <p>Double-tap to lock is optional. Its Accessibility service locks the screen only after your direct double-tap on empty home-screen space or a labelled Lock screen action. It does not read screen content, monitor other apps, take screenshots or collect accessibility data. You can refuse or disable it without losing other launcher features.</p>
+    <h2>Orvia apps and the Marketplace</h2>
+    <p>The Marketplace list and its apps are downloaded from GitHub, which can see your IP address. Orvia apps can be made by other people. Orvia shows what an app asks for before you install it.</p>
 
-    <h2>Advertising, security and your choices</h2>
-    <p>Orvia has no advertising, general analytics or crash-reporting SDK in this app version. The Usage page is calculated locally. Its separate aggregate export excludes conversation content; a full conversation report has different contents, described above.</p>
-    <p>Remote gateway, provider and connector connections require HTTPS. Plain HTTP is allowed only for a provider running on the same device. AI processing and report email are not end-to-end encrypted against the receiving services or company reviewer.</p>
-    <p>Orvia is intended for people aged 16 and over and is not directed to anyone under 16. You can ask about access, correction or removal of data by emailing <a href="mailto:sazid@ninetynine.systems">sazid@ninetynine.systems</a>. Do not include passwords or login/purchase tokens. We may need to verify that the request concerns your account.</p>
-    <p>We update this notice when practices change. The date above identifies this version. The company website has a separate <a href="/privacy/">website privacy notice</a>.</p>
+    <h2>Payments</h2>
+    <p>Google Play takes payments. We receive purchase records and the state of your plan, never your card number.</p>
+
+    <h2 id="reports">Reporting an answer</h2>
+    <p>When you report an answer, we receive that answer, your note, a reference, the app version and the time. Other messages and files are not sent. We delete reports 30 days after we receive them. Our mail service, Zoho, can keep deleted email for up to 30 more days.</p>
+
+    <h2 id="deletion">Deleting your account</h2>
+    <p>You can delete your account from the app or <a href="/orvia/delete-account/">the website</a>. This stops future Play payments and removes your identity, sessions, usage records, credits, saved purchase tokens, and the email address and note of an early access invitation. It does not give a refund. We keep hashed identifiers and a deletion receipt for 180 days, to handle late billing events. Older backups can keep copies for longer. Data on your phone is not deleted.</p>
+
+    <h2>Companies that help us</h2>
+    <p>Google (sign-in, payments), Cloudflare (server), Aiven (database), Zoho (email), OpenRouter and its AI providers (AI), Hugging Face (voice language files) and GitHub (Marketplace, My Orvia).</p>
+
+    <h2>Age and your choices</h2>
+    <p>Orvia is for people aged 18 and over. Write to us to see, correct or delete your data. We have no ads, send no usage analytics and do not sell your data.</p>
+
+    <h2>Changes</h2>
+    <p>We update this page when our practices change. The date at the top shows the latest version.</p>
+    <p>The company website has a separate <a href="/privacy/">website privacy notice</a>.</p>
 
     <nav aria-label="Orvia information">
       <ul>
