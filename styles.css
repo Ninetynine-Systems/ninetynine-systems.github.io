@@ -1070,7 +1070,7 @@ textarea { font: inherit; }
   .site-footer__grid { grid-template-columns: 1fr; }
 }
 
-/* Homepage: plain layout */
+/* The plain look of every page */
 .plain { --link: #0b4fb3; --rule: #ced4da; --quiet: #5c636a; color: #212529; }
 
 .plain .shell { width: min(100% - 48px, 1040px); }
@@ -1095,79 +1095,7 @@ textarea { font: inherit; }
 
 .plain .site-nav a::after { bottom: 6px; }
 
-.plain-intro { padding-block: 36px 28px; }
-
-.plain-intro h1 {
-  margin-bottom: 10px;
-  font-size: clamp(28px, 4vw, 34px);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-}
-
-.plain-intro p { max-width: 640px; margin: 0; }
-
-.plain-cols { display: flex; flex-wrap: wrap; gap: 32px 40px; padding-bottom: 44px; }
-
-.plain-main { flex: 999 1 560px; min-width: 0; }
-
-.plain-side { display: flex; flex: 1 1 260px; flex-direction: column; gap: 20px; min-width: 0; }
-
-.plain-h {
-  margin-bottom: 16px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.plain-h--small { margin-bottom: 6px; font-size: 16px; }
-
-.plain-item { padding-bottom: 30px; scroll-margin-top: 62px; }
-
-.plain-item:last-child { padding-bottom: 0; }
-
-.plain-item h3 { margin: 0; font-size: 18px; font-weight: 700; }
-
-.plain-item > p { margin: 2px 0 14px; }
-
-.plain-item > p:last-child { margin-bottom: 0; }
-
-.plain-state { color: var(--quiet); font-size: 14px; font-weight: 400; }
-
-.plain-mono { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
-
-.plain-mono a,
-.plain-small a,
 .link-list a { display: inline-block; padding-block: 6px; }
-
-.plain-small { margin: 0; font-size: 14px; }
-
-.plain-shot,
-.plain-phones img { width: 100%; border: 1px solid #adb5bd; }
-
-.plain-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-
-.plain-box { padding: 14px 16px 16px; border: 1px solid var(--rule); background: #f1f3f5; }
-
-.plain-box h2 { margin-bottom: 6px; font-size: 16px; font-weight: 700; }
-
-.plain-box > p { margin-bottom: 12px; }
-
-.plain-box > .plain-small { margin: 10px 0 0; }
-
-.plain .plain-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 16px;
-  background: var(--link);
-  color: white;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.plain .plain-button:hover { background: #062f6e; color: white; }
 
 .plain-footer { border-top: 1px solid var(--rule); color: var(--quiet); font-size: 14px; }
 
@@ -1183,10 +1111,6 @@ textarea { font: inherit; }
   .plain .site-header__inner { gap: 16px; }
 
   .plain .legalmark { max-width: none; }
-
-  .plain-intro { padding-block: 26px 22px; }
-
-  .plain-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Product landing pages */

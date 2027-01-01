@@ -6,7 +6,8 @@ studio, contact information, and public website policies.
 
 ## Site structure
 
-- `/` — company homepage and product chapters
+- `/` — company homepage: the opening logo, then one colour band for each product and the studio
+- `/llms.txt` — a short guide to the site for AI agents
 - `/products/` — portfolio overview
 - `/orvia/` — Orvia product page with real mobile captures
 - `/uslides/` — uslides product page with real captures; it holds the links to the app at
@@ -21,18 +22,23 @@ studio, contact information, and public website policies.
 - `/orvia/support/` — support, AI-response reporting, and subscription help
 
 The site remains zero-build and GitHub Pages-native. Shared responsibilities are
-split across `styles.css`, `app.js`, and semantic HTML files for each route.
+split across `styles.css`, `app.js`, and semantic HTML files for each route. The homepage
+adds `home.css`.
 
 ## Design language
 
-Every page uses one plain, text-first style: a thin grey top bar with lowercase blue links,
+The homepage opens with the two halves of the logo sliding together on blue. Each product
+then has a full band of its own colour, joined to the band above by a tab with its name.
+The headline type is Archivo, the same file the Orvia page uses. Its rules are in `home.css`.
+
+Every other page except `/orvia/` uses one plain, text-first style: a thin grey top bar with lowercase blue links,
 small bold headings with a rule under them, a narrow column, ordinary blue links, flat
 screenshots with a thin grey border, and one blue button style. There are no dark sections,
 cards, shadows, or rounded corners. Each page has `class="plain"` on its body, and the look
 lives in the `.plain` rules at the end of `styles.css`. The earlier editorial mockup is kept
 at `docs/design/option-3-reference.png` for reference only.
 
-Inter is the only typeface. It is self-hosted under `assets/fonts/inter/` and
+Inter is the typeface everywhere else. It is self-hosted under `assets/fonts/inter/` and
 loaded without third-party font requests. The layout is responsive, motion is
 subtle, and `prefers-reduced-motion` is respected.
 

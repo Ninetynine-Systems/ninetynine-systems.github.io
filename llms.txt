@@ -1,0 +1,24 @@
+# ninetynine.systems
+
+> An independent software company, ninetynine.systems LLC, registered in Missouri, United States. It makes its own software products and builds software for teams.
+
+Every page is static HTML and can be read without JavaScript. The site has no forms, accounts or API. To contact the company, send an email to sazid@ninetynine.systems.
+
+## Products
+
+- [uslides](https://ninetynine.systems/uslides/): slides from one Markdown file. Available now, in the browser, offline, with no account. Agents can write decks for it: see [the app's llms.txt](https://uslides.ninetynine.systems/llms.txt) and [SKILL.md](https://uslides.ninetynine.systems/SKILL.md).
+- [Orvia](https://ninetynine.systems/orvia/): a Home screen and an assistant for daily life on Android. Coming soon. Its apps are HTML, CSS and JavaScript, and can be built by coding agents through Git sync.
+- Planner and Billhead: a planning tool and an invoicing tool. In development, with nothing to try yet.
+
+## Company
+
+- [Products](https://ninetynine.systems/products/): all products and their state
+- [Studio](https://ninetynine.systems/studio/): what the company builds for teams and how it works
+- [Company](https://ninetynine.systems/company/): legal and business details
+- [Contact](https://ninetynine.systems/contact/): how to start a project
+
+## Policies and help
+
+- [Website terms](https://ninetynine.systems/terms/) and [website privacy](https://ninetynine.systems/privacy/)
+- [Orvia terms](https://ninetynine.systems/orvia/terms/) and [Orvia privacy](https://ninetynine.systems/orvia/privacy/)
+- [Orvia support](https://ninetynine.systems/orvia/support/) and [deleting an Orvia account](https://ninetynine.systems/orvia/delete-account/)
