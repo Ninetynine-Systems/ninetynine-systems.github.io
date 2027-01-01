@@ -2,14 +2,7 @@
    a slow-turning logo shape (the change between scenes in the videos). Inside a band: left-set
    words that rise, and the dark subtitle boxes from the videos as the controls.
    Colours come from the app artwork and the video title cards. Everything is scoped to
-   .orvia so the shared site header and footer keep the plain site look. */
-@font-face {
-  font-family: Archivo;
-  src: url("/orvia/fonts/archivo-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
+   .orvia so the shared site header and footer keep the look of the rest of the site. */
 .orvia {
   --o-page: #fffaf8;
   --o-blush: #fff3ef;
@@ -23,7 +16,7 @@
   --o-hot: #ff9caf; /* the highlighted word on dark boxes, as in the video subtitles */
   --o-rule: #e7d5d9;
   --o-ease: cubic-bezier(.16, 1, .3, 1);
-  --o-header: 48.25px; /* the height of the shared site header */
+  --o-header: 64px; /* the height of the shared site header, which has two rows on a phone */
   --o-font: Archivo, "Inter Variable", system-ui, sans-serif;
   overflow: clip;
   background: var(--o-page);
@@ -100,12 +93,13 @@
 
 /* Hero: the phone in the centre with "Grows" and "with you." on each side. The h1 is
    display: contents so its two halves can sit in the grid around the phone. */
-/* It fills the first screen exactly: the height left under the site header. The phone
+/* It fills the first screen exactly and lies under the see-through site header, so the
+   large logo is not cut off at the header's edge. The phone
    shrinks on a short screen so the words and the phone always fit. */
 .o-hero {
-  --hero-rest: 330px; /* the header, the brand line, the gaps and the bottom space */
+  --hero-rest: calc(282px + var(--o-header)); /* the header, the brand line, the gaps and the bottom space */
   display: flex; flex-direction: column; justify-content: center; overflow: hidden;
-  min-height: calc(100svh - var(--o-header)); padding-block: 24px clamp(96px, 11vw, 150px);
+  min-height: 100svh; margin-top: calc(-1 * var(--o-header)); padding-block: calc(24px + var(--o-header)) clamp(96px, 11vw, 150px);
 }
 .o-hero .o-phone { width: clamp(150px, (100svh - var(--hero-rest)) * .5625, 280px); }
 .o-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px clamp(16px, 3vw, 48px); align-items: center; }
@@ -234,7 +228,7 @@
   .o-hero__right { margin-top: -12px; }
   .o-hero__grid .o-phone { margin-block: 16px; }
   .o-hero__large { top: 40%; }
-  .o-hero { --hero-rest: 390px; padding-bottom: clamp(72px, 16vw, 110px); }
+  .o-hero { --hero-rest: calc(342px + var(--o-header)); padding-bottom: clamp(72px, 16vw, 110px); }
   .o-hero__grid { gap: 8px; }
   .o-hero__title > span { font-size: clamp(44px, 13vw, 64px); }
   .o-show--flip .o-phone { order: 0; }
@@ -244,3 +238,8 @@
 @media (prefers-reduced-motion: reduce) {
   .o-sub { transition: none; }
 }
+
+@media (max-width: 600px) {
+  .orvia { --o-header: 108px; }
+}
+.site-header { position: relative; z-index: 1; background: none; }

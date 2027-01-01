@@ -10,10 +10,9 @@
   <link rel="icon" href="/orvia/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="/assets/fonts/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/orvia/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#911b3e">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/orvia/coral.css">
   <link rel="stylesheet" href="/orvia/landing.css">
-  <meta name="theme-color" content="#fffaf8">
   <meta property="og:title" content="Meet Orvia">
   <meta property="og:description" content="A Home screen and an assistant that grow with you, with live widgets and apps you can change or build yourself.">
   <meta property="og:image" content="https://ninetynine.systems/orvia/icon-512.png">
@@ -33,13 +32,17 @@
   }
   </script>
 </head>
-<body class="plain">
+<body class="on-wine">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
-  <header class="site-header" id="site-header">
-    <div class="shell site-header__inner">
+  <header class="site-header">
+    <div class="site-header__inner">
       <a class="legalmark" href="/" aria-label="ninetynine.systems home"><img class="legalmark__symbol" src="/assets/brand-mark.svg" width="28" height="26" alt=""><span>ninetynine.systems</span></a>
-      <nav class="site-nav" aria-label="Primary navigation"><a href="/products/" aria-current="page">products</a><a href="/studio/">studio</a><a href="/company/">company</a><a href="/contact/">contact</a></nav>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/products/" aria-current="page">products</a>
+        <a href="/studio/">studio</a>
+        <a href="/company/">company</a>
+        <a href="/contact/">contact</a>
+      </nav>
     </div>
   </header>
 
@@ -233,12 +236,13 @@
     </section>
   </main>
 
-  <footer class="plain-footer">
-    <div class="shell plain-footer__inner">
+  <footer class="site-footer">
+    <div class="site-footer__inner">
       <p class="site-footer__identity">ninetynine.systems LLC</p>
       <span>© 2027</span>
       <a href="/terms/">terms</a>
       <a href="/privacy/">privacy</a>
+      <a href="/llms.txt">for AI agents: llms.txt</a>
     </div>
   </footer>
   <script src="/app.js" defer></script>

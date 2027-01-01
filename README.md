@@ -23,24 +23,23 @@ studio, contact information, and public website policies.
 
 The site remains zero-build and GitHub Pages-native. Shared responsibilities are
 split across `styles.css`, `app.js`, and semantic HTML files for each route. The homepage
-adds `home.css`.
+adds `home.css` for its opening.
 
 ## Design language
 
 The homepage opens with the two halves of the logo sliding together on blue. Each product
 then has a full band of its own colour, joined to the band above by a tab with its name.
-The headline type is Archivo, the same file the Orvia page uses. Its rules are in `home.css`.
 
-Every other page except `/orvia/` uses one plain, text-first style: a thin grey top bar with lowercase blue links,
-small bold headings with a rule under them, a narrow column, ordinary blue links, flat
-screenshots with a thin grey border, and one blue button style. There are no dark sections,
-cards, shadows, or rounded corners. Each page has `class="plain"` on its body, and the look
-lives in the `.plain` rules at the end of `styles.css`. The earlier editorial mockup is kept
-at `docs/design/option-3-reference.png` for reference only.
+Every other page has the same look: a coloured opening with a large headline, then bands of
+colour with tabs. Long texts such as the terms and privacy pages have the same opening and
+one light band, with each heading beside its text. All of it is in `styles.css`; `AGENTS.md`
+says how to build a page from it. The `/orvia/` landing page keeps its own design between the
+shared header and footer. The earlier editorial mockup is kept at
+`docs/design/option-3-reference.png` for reference only.
 
-Inter is the typeface everywhere else. It is self-hosted under `assets/fonts/inter/` and
-loaded without third-party font requests. The layout is responsive, motion is
-subtle, and `prefers-reduced-motion` is respected.
+The pages are set in Archivo, the same file the Orvia page uses. Inter is the typeface of the
+header and footer, self-hosted under `assets/fonts/inter/`. There are no third-party font
+requests. The layout is responsive, motion is small, and `prefers-reduced-motion` is respected.
 
 Orvia uses real product screenshots. Planner and Billhead use generated concept
 images that are visibly labeled as in-development previews so they are not

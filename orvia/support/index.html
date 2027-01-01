@@ -9,57 +9,73 @@
   <link rel="icon" href="/orvia/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/orvia/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="/assets/fonts/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#911b3e">
+  <link rel="preload" href="/orvia/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/orvia/coral.css">
-  <meta name="theme-color" content="#fffaf8">
   <link rel="apple-touch-icon" sizes="180x180" href="/orvia/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/orvia/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/orvia/icon-512.png">
 </head>
-<body class="plain">
+<body class="on-wine">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
-  <header class="site-header" id="site-header"><div class="shell site-header__inner"><a class="legalmark" href="/" aria-label="ninetynine.systems home"><img class="legalmark__symbol" src="/assets/brand-mark.svg" width="28" height="26" alt=""><span>ninetynine.systems</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="/products/">products</a><a href="/studio/">studio</a><a href="/company/">company</a><a href="/contact/">contact</a></nav></div></header>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="legalmark" href="/" aria-label="ninetynine.systems home"><img class="legalmark__symbol" src="/assets/brand-mark.svg" width="28" height="26" alt=""><span>ninetynine.systems</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/products/">products</a>
+        <a href="/studio/">studio</a>
+        <a href="/company/">company</a>
+        <a href="/contact/">contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <main id="main" class="reading prose">
-    <p class="eyebrow product-identity"><img src="/orvia/mark.svg" width="32" height="32" alt="">Orvia · information</p>
-    <h1>Orvia support and AI reports</h1>
-    <p class="effective">Updated December 31, 2026</p>
+  <main id="main">
+    <section class="opening">
+      <p class="brand"><img src="/orvia/mark.svg" width="32" height="32" alt="">Orvia</p>
+      <h1>Orvia support and AI reports</h1>
+    </section>
 
-    <p>Contact <a href="mailto:sazid@ninetynine.systems">sazid@ninetynine.systems</a> for Orvia support, privacy questions or unsafe AI responses.</p>
-    <div class="button-row"><a class="button" href="mailto:sazid@ninetynine.systems?subject=Orvia%20support">Email Orvia support</a></div>
+    <section class="band on-cream" aria-label="Orvia support and AI reports">
+      <p class="tab"><strong>Information</strong><span>Updated December 31, 2026</span></p>
+      <div class="prose">
+        <p>Contact <a href="mailto:sazid@ninetynine.systems">sazid@ninetynine.systems</a> for Orvia support, privacy questions or unsafe AI responses.</p>
+        <div class="actions"><a class="button" href="mailto:sazid@ninetynine.systems?subject=Orvia%20support">Email Orvia support</a></div>
 
-    <h2 id="report-response">Report an unsafe AI response</h2>
-    <p>You can email us now. Describe the problem and include only the information you choose to share. We use reports to investigate unsafe or offensive responses and improve safeguards. If we gave you a report reference, include it for follow-up.</p>
-    <p>You can also report an answer inside the app. Open the answer’s menu, choose to report it, add a note if you want, and send it. We receive that answer, your note, a reference, the app version and the time. Other messages and files are not sent. Read <a href="/orvia/privacy/#reports">how we keep reports</a>.</p>
-    <p>Company report emails and review copies have a 30-day-from-receipt retention policy, with manual cleanup. You can request earlier removal using the reference. Your own email app and provider may keep their copies separately.</p>
+        <h2 id="report-response">Report an unsafe AI response</h2>
+        <p>You can email us now. Describe the problem and include only the information you choose to share. We use reports to investigate unsafe or offensive responses and improve safeguards. If we gave you a report reference, include it for follow-up.</p>
+        <p>You can also report an answer inside the app. Open the answer’s menu, choose to report it, add a note if you want, and send it. We receive that answer, your note, a reference, the app version and the time. Other messages and files are not sent. Read <a href="/orvia/privacy/#reports">how we keep reports</a>.</p>
+        <p>Company report emails and review copies have a 30-day-from-receipt retention policy, with manual cleanup. You can request earlier removal using the reference. Your own email app and provider may keep their copies separately.</p>
 
-    <h2>Sign-in and subscription help</h2>
-    <p>For sign-in errors, include your app version, what you were doing and the visible error message. Do not send passwords, Google identity tokens, gateway access/refresh tokens or Play purchase tokens.</p>
-    <p>Google Play manages subscription payments and renewal. Use <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a> to manage or cancel, and <a href="https://support.google.com/googleplay/answer/2479637?hl=en">Google Play’s refund guidance</a> for refunds. Uninstalling Orvia does not cancel a subscription.</p>
+        <h2>Sign-in and subscription help</h2>
+        <p>For sign-in errors, include your app version, what you were doing and the visible error message. Do not send passwords, Google identity tokens, gateway access/refresh tokens or Play purchase tokens.</p>
+        <p>Google Play manages subscription payments and renewal. Use <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a> to manage or cancel, and <a href="https://support.google.com/googleplay/answer/2479637?hl=en">Google Play’s refund guidance</a> for refunds. Uninstalling Orvia does not cancel a subscription.</p>
 
-    <h2>Privacy and deletion</h2>
-    <p>You can <a href="/orvia/delete-account/">request account and associated-data deletion</a> without reinstalling Orvia. For an emailed conversation report, include its reference in an earlier-removal request. See the <a href="/orvia/privacy/">privacy policy</a> and <a href="/orvia/terms/">terms of use</a>.</p>
+        <h2>Privacy and deletion</h2>
+        <p>You can <a href="/orvia/delete-account/">request account and associated-data deletion</a> without reinstalling Orvia. For an emailed conversation report, include its reference in an earlier-removal request. See the <a href="/orvia/privacy/">privacy policy</a> and <a href="/orvia/terms/">terms of use</a>.</p>
 
-    <h2>Important answers</h2>
-    <p>AI responses can be inaccurate or unsafe. Orvia is not a medical, legal or financial professional and is not an emergency service. Review important answers and actions before relying on them.</p>
+        <h2>Important answers</h2>
+        <p>AI responses can be inaccurate or unsafe. Orvia is not a medical, legal or financial professional and is not an emergency service. Review important answers and actions before relying on them.</p>
 
-    <nav aria-label="Orvia information">
-      <ul>
-        <li><a href="/orvia/privacy/">Privacy policy</a></li>
-        <li><a href="/orvia/terms/">Terms of use</a></li>
-        <li><a href="/orvia/delete-account/">Request account deletion</a></li>
-        <li><a href="/orvia/support/">Support and AI reports</a></li>
-      </ul>
-    </nav>
+        <nav aria-label="Orvia information">
+          <ul>
+            <li><a href="/orvia/privacy/">Privacy policy</a></li>
+            <li><a href="/orvia/terms/">Terms of use</a></li>
+            <li><a href="/orvia/delete-account/">Request account deletion</a></li>
+            <li><a href="/orvia/support/">Support and AI reports</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
   </main>
 
-  <footer class="plain-footer">
-    <div class="shell plain-footer__inner">
+  <footer class="site-footer">
+    <div class="site-footer__inner">
       <p class="site-footer__identity">ninetynine.systems LLC</p>
       <span>© 2027</span>
       <a href="/terms/">terms</a>
       <a href="/privacy/">privacy</a>
+      <a href="/llms.txt">for AI agents: llms.txt</a>
     </div>
   </footer>
   <script src="/app.js" defer></script>

@@ -1,17 +1,3 @@
-document.documentElement.classList.add("has-js");
-
-(function initHeader() {
-  var header = document.getElementById("site-header");
-  var sentinel = document.getElementById("scroll-sentinel");
-  if (!header || !sentinel || !("IntersectionObserver" in window)) return;
-
-  var observer = new IntersectionObserver(function (entries) {
-    header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
-  });
-
-  observer.observe(sentinel);
-})();
-
 // Product videos (.clip) play only while they are on screen, so a page does not download
 // them until they are needed. A press pauses one and it then stays paused. People who ask
 // for less motion get the still picture, and a press plays the video.

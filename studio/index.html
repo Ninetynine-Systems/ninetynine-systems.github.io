@@ -9,71 +9,90 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="/assets/fonts/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#14151a">
+  <link rel="preload" href="/orvia/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="plain">
+<body class="on-ink">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
-  <header class="site-header" id="site-header"><div class="shell site-header__inner"><a class="legalmark" href="/" aria-label="ninetynine.systems home"><img class="legalmark__symbol" src="/assets/brand-mark.svg" width="28" height="26" alt=""><span>ninetynine.systems</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="/products/">products</a><a href="/studio/" aria-current="page">studio</a><a href="/company/">company</a><a href="/contact/">contact</a></nav></div></header>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="legalmark" href="/" aria-label="ninetynine.systems home"><img class="legalmark__symbol" src="/assets/brand-mark.svg" width="28" height="26" alt=""><span>ninetynine.systems</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/products/">products</a>
+        <a href="/studio/" aria-current="page">studio</a>
+        <a href="/company/">company</a>
+        <a href="/contact/">contact</a>
+      </nav>
+    </div>
+  </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="shell" data-reveal>
-        <p class="eyebrow">Studio</p>
-        <h1>Software shaped around the work.</h1>
-        <p class="lede">We partner with founders and teams to design, build, and support systems that solve a clear operational problem.</p>
-        <div class="button-row"><a class="button" href="/contact/">Start a project</a></div>
-      </div>
+    <section class="opening">
+      <h1>Software shaped around the work.</h1>
+      <p>We partner with founders and teams to design, build, and support systems that solve a clear operational problem.</p>
+      <div class="actions"><a class="button" href="/contact/">Start a project</a></div>
     </section>
 
-    <section class="section" id="capabilities">
-      <div class="shell">
-        <div class="section-header" data-reveal><p class="eyebrow">Capabilities</p><div><h2>From product idea to dependable system.</h2><p>We keep the working relationship direct and the delivery path understandable, whether the work starts with an early concept or an existing system that needs improvement.</p></div></div>
-        <div class="card-grid">
-          <article class="card" data-reveal><h3>Product definition</h3><p>Clarify the problem, users, constraints, core workflow, and what a useful first release must do.</p></article>
-          <article class="card" data-reveal><h3>Interface and experience</h3><p>Design clear product structures, screens, and interactions that support the work without adding noise.</p></article>
-          <article class="card" data-reveal><h3>Web and mobile software</h3><p>Build focused applications, internal tools, mobile experiences, and customer-facing systems.</p></article>
-          <article class="card" data-reveal><h3>Automation and agents</h3><p>Connect repetitive work, structured decisions, and AI-assisted workflows with appropriate human control.</p></article>
-          <article class="card" data-reveal><h3>Modernization</h3><p>Improve an existing system’s reliability, usability, and maintainability without losing what already works.</p></article>
-          <article class="card" data-reveal><h3>Ongoing support</h3><p>Operate, maintain, and improve the software after launch as needs and constraints change.</p></article>
+    <section class="band on-white" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="tab"><h2 id="capabilities-title">Capabilities</h2></div>
+      <div class="band-in">
+        <div class="words">
+          <p class="say">From product idea to dependable system.</p>
+          <p>We keep the working relationship direct and the delivery path understandable, whether the work starts with an early concept or an existing system that needs improvement.</p>
+        </div>
+        <div class="cards">
+          <article><h3>Product definition</h3><p>Clarify the problem, users, constraints, core workflow, and what a useful first release must do.</p></article>
+          <article><h3>Interface and experience</h3><p>Design clear product structures, screens, and interactions that support the work without adding noise.</p></article>
+          <article><h3>Web and mobile software</h3><p>Build focused applications, internal tools, mobile experiences, and customer-facing systems.</p></article>
+          <article><h3>Automation and agents</h3><p>Connect repetitive work, structured decisions, and AI-assisted workflows with appropriate human control.</p></article>
+          <article><h3>Modernization</h3><p>Improve an existing system’s reliability, usability, and maintainability without losing what already works.</p></article>
+          <article><h3>Ongoing support</h3><p>Operate, maintain, and improve the software after launch as needs and constraints change.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section section--soft">
-      <div class="shell">
-        <div class="section-header" data-reveal><p class="eyebrow">Process</p><h2>A direct path from context to working software.</h2></div>
-        <div class="numbered-grid">
-          <article class="numbered-step" data-reveal><span>01</span><h3>Understand</h3><p>We learn the people, goals, constraints, current tools, and decisions the system needs to support.</p></article>
-          <article class="numbered-step" data-reveal><span>02</span><h3>Shape</h3><p>We define the scope, workflow, architecture, and delivery sequence before complexity spreads.</p></article>
-          <article class="numbered-step" data-reveal><span>03</span><h3>Build</h3><p>We ship working software in focused cycles, keeping progress visible and decisions concrete.</p></article>
-          <article class="numbered-step" data-reveal><span>04</span><h3>Verify</h3><p>We test the product against the real workflow, the intended users, and the operational risks.</p></article>
-          <article class="numbered-step" data-reveal><span>05</span><h3>Launch</h3><p>We prepare the system, documentation, handoff, and practical operating plan for release.</p></article>
-          <article class="numbered-step" data-reveal><span>06</span><h3>Support</h3><p>We remain available to maintain, learn from, and improve what we built.</p></article>
+    <section class="band on-blue band--right" id="process" aria-labelledby="process-title">
+      <div class="tab"><h2 id="process-title">Process</h2></div>
+      <div class="band-in">
+        <div class="words">
+          <p class="say">A direct path from context to working software.</p>
         </div>
+        <ol class="cards">
+          <li><span>01</span><h3>Understand</h3><p>We learn the people, goals, constraints, current tools, and decisions the system needs to support.</p></li>
+          <li><span>02</span><h3>Shape</h3><p>We define the scope, workflow, architecture, and delivery sequence before complexity spreads.</p></li>
+          <li><span>03</span><h3>Build</h3><p>We ship working software in focused cycles, keeping progress visible and decisions concrete.</p></li>
+          <li><span>04</span><h3>Verify</h3><p>We test the product against the real workflow, the intended users, and the operational risks.</p></li>
+          <li><span>05</span><h3>Launch</h3><p>We prepare the system, documentation, handoff, and practical operating plan for release.</p></li>
+          <li><span>06</span><h3>Support</h3><p>We remain available to maintain, learn from, and improve what we built.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section">
-      <div class="shell">
-        <div class="section-header" data-reveal><p class="eyebrow">Working together</p><div><h2>Small team. Clear ownership.</h2><p>You work directly with the people shaping and building the system. We prefer a close feedback loop, practical documentation, and decisions that can be explained later.</p></div></div>
-        <div class="card-grid">
-          <article class="card" data-reveal><h3>Focused engagements</h3><p>We agree on the problem and the next meaningful outcome, then organize the work around it.</p></article>
-          <article class="card" data-reveal><h3>Visible progress</h3><p>Working software, clear notes, and regular decisions make the state of the project easy to understand.</p></article>
-          <article class="card" data-reveal><h3>Practical handoff</h3><p>Code, access, documentation, and operating knowledge are treated as part of the deliverable.</p></article>
-          <article class="card" data-reveal><h3>Confidential by default</h3><p>We treat project information carefully and can discuss appropriate confidentiality terms before sensitive details are shared.</p></article>
+    <section class="band on-mist" id="working-together" aria-labelledby="working-together-title">
+      <div class="tab"><h2 id="working-together-title">Working together</h2></div>
+      <div class="band-in">
+        <div class="words">
+          <p class="say">Small team. Clear ownership.</p>
+          <p>You work directly with the people shaping and building the system. We prefer a close feedback loop, practical documentation, and decisions that can be explained later.</p>
+        </div>
+        <div class="cards cards--two">
+          <article><h3>Focused engagements</h3><p>We agree on the problem and the next meaningful outcome, then organize the work around it.</p></article>
+          <article><h3>Visible progress</h3><p>Working software, clear notes, and regular decisions make the state of the project easy to understand.</p></article>
+          <article><h3>Practical handoff</h3><p>Code, access, documentation, and operating knowledge are treated as part of the deliverable.</p></article>
+          <article><h3>Confidential by default</h3><p>We treat project information carefully and can discuss appropriate confidentiality terms before sensitive details are shared.</p></article>
         </div>
       </div>
     </section>
-
   </main>
 
-  <footer class="plain-footer">
-    <div class="shell plain-footer__inner">
+  <footer class="site-footer">
+    <div class="site-footer__inner">
       <p class="site-footer__identity">ninetynine.systems LLC</p>
       <span>© 2027</span>
       <a href="/terms/">terms</a>
       <a href="/privacy/">privacy</a>
+      <a href="/llms.txt">for AI agents: llms.txt</a>
     </div>
   </footer>
   <script src="/app.js" defer></script>
