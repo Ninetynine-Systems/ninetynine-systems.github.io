@@ -4,17 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orvia — ninetynine.systems LLC</title>
-  <meta name="description" content="Orvia is a mobile agent for daily life, bringing mini apps, skills, bots, and everyday actions into one place.">
+  <meta name="description" content="Orvia is a Home screen for Android with live widgets, an assistant that remembers, and apps you can change or build yourself.">
   <link rel="canonical" href="https://ninetynine.systems/orvia/">
   <link rel="icon" href="/orvia/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/orvia/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="/assets/fonts/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/orvia/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/orvia/coral.css">
+  <link rel="stylesheet" href="/orvia/landing.css">
   <meta name="theme-color" content="#fffaf8">
+  <meta property="og:title" content="Meet Orvia">
+  <meta property="og:description" content="A Home screen and an assistant that grow with you, with live widgets and apps you can change or build yourself.">
+  <meta property="og:image" content="https://ninetynine.systems/orvia/icon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/orvia/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/orvia/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/orvia/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Orvia",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Android",
+    "description": "Orvia is a Home screen for Android with live widgets, an assistant that remembers, and apps you can change or build yourself.",
+    "url": "https://ninetynine.systems/orvia/",
+    "publisher": { "@type": "Organization", "name": "ninetynine.systems LLC", "url": "https://ninetynine.systems/" }
+  }
+  </script>
 </head>
 <body class="plain">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,59 +43,194 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero page-hero--center">
-      <div class="shell" data-reveal>
-        <p class="eyebrow product-identity"><img src="/orvia/mark.svg" width="32" height="32" alt="">Orvia · coming soon</p>
-        <h1>Your tools, actions, and help in one place.</h1>
-        <p class="lede">Orvia is a mobile agent that brings mini apps, skills, bots, and conversations together around daily life.</p>
-        <div class="button-row"><a class="button" href="mailto:sazid@ninetynine.systems?subject=Orvia%20updates">Ask about Orvia</a></div>
+  <main id="main" class="orvia">
+    <div class="o-cover" aria-hidden="true"><canvas></canvas></div>
+    <section class="o-band o-band--wine o-hero" id="hero">
+      <i class="o-mark o-hero__large" data-mark="app" data-speed=".5"></i>
+      <div class="o-shell o-hero__grid">
+        <p class="o-hero__brand"><i class="o-mark" data-mark="app"></i>Orvia</p>
+        <h1 class="o-hero__title"><span class="o-hero__left" data-rise>Grows</span> <span class="o-hero__right" data-rise>with you.</span></h1>
+        <figure class="o-phone">
+          <video muted playsinline loop preload="metadata" width="720" height="1280" poster="/assets/video/orvia/meet-orvia.jpg" src="/assets/video/orvia/meet-orvia.mp4" aria-label="Video with no sound: Orvia answers a question, sets a reminder, plans a week of dinners, changes an app when asked and shows its Home screen"></video>
+          <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
+        </figure>
       </div>
     </section>
 
-    <section class="section section--soft" id="screens">
-      <div class="shell">
-        <div class="section-header" data-reveal><p class="eyebrow">One mobile workspace</p><div><h2>Mini apps. Skills. Bots. Everyday actions.</h2><p>Orvia is designed to make useful software feel close at hand: discover a guide, create a small tool, run a bot, or move directly into the action you need.</p></div></div>
-        <div class="phone-gallery">
-          <figure data-reveal><img src="/assets/images/orvia/Screenshot_20260902_133117_Orvia-400.webp" srcset="/assets/images/orvia/Screenshot_20260902_133117_Orvia-240.webp 240w, /assets/images/orvia/Screenshot_20260902_133117_Orvia-400.webp 400w, /assets/images/orvia/Screenshot_20260902_133117_Orvia-720.webp 720w" sizes="(max-width: 430px) 92vw, (max-width: 760px) 46vw, 300px" alt="Orvia connectors screen" width="1080" height="2340" loading="lazy" decoding="async"><figcaption>Connectors</figcaption></figure>
-          <figure data-reveal><img src="/assets/images/orvia/Screenshot_20260902_133223_Orvia-400.webp" srcset="/assets/images/orvia/Screenshot_20260902_133223_Orvia-240.webp 240w, /assets/images/orvia/Screenshot_20260902_133223_Orvia-400.webp 400w, /assets/images/orvia/Screenshot_20260902_133223_Orvia-720.webp 720w" sizes="(max-width: 430px) 92vw, (max-width: 760px) 46vw, 300px" alt="Orvia bots screen" width="1080" height="2340" loading="lazy" decoding="async"><figcaption>Bots</figcaption></figure>
-          <figure data-reveal><img src="/assets/images/orvia/Screenshot_20260902_134439_Orvia-400.webp" srcset="/assets/images/orvia/Screenshot_20260902_134439_Orvia-240.webp 240w, /assets/images/orvia/Screenshot_20260902_134439_Orvia-400.webp 400w, /assets/images/orvia/Screenshot_20260902_134439_Orvia-720.webp 720w" sizes="(max-width: 430px) 92vw, (max-width: 760px) 46vw, 300px" alt="Orvia mini apps board" width="1080" height="2340" loading="lazy" decoding="async"><figcaption>Mini apps</figcaption></figure>
-          <figure data-reveal><img src="/assets/images/orvia/Screenshot_20260902_134520_Orvia-400.webp" srcset="/assets/images/orvia/Screenshot_20260902_134520_Orvia-240.webp 240w, /assets/images/orvia/Screenshot_20260902_134520_Orvia-400.webp 400w, /assets/images/orvia/Screenshot_20260902_134520_Orvia-720.webp 720w" sizes="(max-width: 430px) 92vw, (max-width: 760px) 46vw, 300px" alt="Orvia guides screen" width="1080" height="2340" loading="lazy" decoding="async"><figcaption>Guides</figcaption></figure>
+    <section class="o-band o-band--cream o-intro" id="about" aria-labelledby="about-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <div class="o-shell o-intro__grid">
+        <h2 id="about-title" data-rise>A Home screen with live widgets, an assistant that <em>remembers</em>, and apps you can change or build yourself.</h2>
+        <div class="o-actions">
+          <a class="o-button" href="mailto:sazid@ninetynine.systems?subject=Orvia%20early%20access">Ask for early access</a>
+          <span class="o-status">Coming soon to Google Play, for Android</span>
+        </div>
+        <ul class="o-jump" aria-label="On this page">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#widgets">Live widgets</a></li>
+          <li><a href="#assistant">Assistant</a></li>
+          <li><a href="#apps">Apps</a></li>
+          <li><a href="#build">Build with AI</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="o-band o-band--rose o-show o-show--flip" id="home" aria-labelledby="home-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <div class="o-shell o-show__grid">
+        <div>
+          <p class="o-kicker">Home</p>
+          <h2 id="home-title" data-rise>It is your <em>Home screen</em>.</h2>
+          <p class="o-show__lede">Pages, search, folders and colors. Set it up the way you think.</p>
+          <ul class="o-lines">
+            <li><button class="o-sub" type="button" aria-pressed="true" data-video="style">Colors <em>you</em> pick.</button><p>Five colors and your own spacing. Your whole Home changes with one tap.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="pages"><em>Pages</em> you set up.</button><p>Add as many pages as you like. Even an app can be a page you swipe to.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="arrange">Hold, drag, <em>drop</em>.</button><p>Move things, drop one on another to make a folder, and undo if it lands in the wrong place.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="spotlight">Typos? <em>Still</em> found.</button><p>Search from Home finds any app, even when you spell it wrong.</p></li>
+          </ul>
+        </div>
+        <figure class="o-phone">
+          <video muted playsinline loop preload="none" width="720" height="1280" poster="/assets/video/orvia/style.jpg" src="/assets/video/orvia/style.mp4" aria-label="Video with no sound: Colors you pick."></video>
+          <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="o-band o-band--cream o-show" id="widgets" aria-labelledby="widgets-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <div class="o-shell o-show__grid">
+        <div>
+          <p class="o-kicker">Live widgets</p>
+          <h2 id="widgets-title" data-rise>Widgets that are <em>alive</em>.</h2>
+          <p class="o-show__lede">A widget in Orvia is a small app on your Home. It moves, and it answers your touch.</p>
+          <ul class="o-lines">
+            <li><button class="o-sub" type="button" aria-pressed="true" data-video="widgets" data-at="2">One tap, <em>one glass</em>.</button><p>Count your water without opening anything. The widget fills as you tap.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="widgets" data-at="8.5">Keep your <em>streak</em> going.</button><p>Habits, the moon and the clock update by themselves, right on Home.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="widgets" data-at="19.8"><em>Stack</em> two.</button><p>Put widgets on top of each other and swipe through them.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="widgets" data-at="29">Make it <em>any size</em>.</button><p>Drag a corner. The widget redraws itself to fit.</p></li>
+          </ul>
+        </div>
+        <figure class="o-phone">
+          <video muted playsinline loop preload="none" width="720" height="1280" poster="/assets/video/orvia/widgets.jpg" src="/assets/video/orvia/widgets.mp4" aria-label="Video with no sound: One tap, one glass."></video>
+          <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="o-band o-band--wine o-show o-show--flip" id="assistant" aria-labelledby="assistant-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <div class="o-shell o-show__grid">
+        <div>
+          <p class="o-kicker">The assistant</p>
+          <h2 id="assistant-title" data-rise>Tell it once. <em>It remembers.</em></h2>
+          <p class="o-show__lede">One chat that keeps up with you, and writes first when something matters.</p>
+          <ul class="o-lines">
+            <li><button class="o-sub" type="button" aria-pressed="true" data-video="one-chat">It <em>notes</em> the allergy.</button><p>Mention a peanut allergy once. Days later, at the restaurant, Orvia still knows what you should not order.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="habits">It <em>reminds</em> you.</button><p>Ask for a morning routine or a reminder in your own words. Orvia sets it and checks in on time.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="meals">It <em>plans</em> your week.</button><p>One message gives you a week of dinners and a shopping list you can tick off in the shop.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="morning">It writes <em>first</em>.</button><p>Your morning note arrives before you type anything, with what matters today from your chat, calendar and mail.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="adapts">It <em>adapts</em> to you.</button><p>Your name, your language and the way you like to talk. Tell Orvia once and it keeps to it.</p></li>
+          </ul>
+        </div>
+        <figure class="o-phone">
+          <video muted playsinline loop preload="none" width="720" height="1280" poster="/assets/video/orvia/one-chat.jpg" src="/assets/video/orvia/one-chat.mp4" aria-label="Video with no sound: It notes the allergy."></video>
+          <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="o-band o-band--rose o-show" id="apps" aria-labelledby="apps-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <div class="o-shell o-show__grid">
+        <div>
+          <p class="o-kicker">Apps</p>
+          <h2 id="apps-title" data-rise>Want an app changed? <em>Just ask.</em></h2>
+          <p class="o-show__lede">Apps in Orvia are free to build and free to use. Get them from the Marketplace, bring your own, or ask Orvia to change one.</p>
+          <ul class="o-lines">
+            <li><button class="o-sub" type="button" aria-pressed="true" data-video="change">Now it is <em>green</em>.</button><p>Ask for a different button or a bigger goal. Orvia edits the app, and you can go back to the original.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="market"><em>See</em> what it can use.</button><p>The Marketplace is built in. Before you install an app, Orvia shows you what it can use.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="app">Add your <em>own</em> app.</button><p>Add an app from a file. Orvia asks you first, runs it and keeps its data.</p></li>
+            <li><button class="o-sub" type="button" aria-pressed="false" data-video="game">Add your own <em>games</em>.</button><p>A small game made by you or a coding AI runs in Orvia like any other app.</p></li>
+          </ul>
+        </div>
+        <figure class="o-phone">
+          <video muted playsinline loop preload="none" width="720" height="1280" poster="/assets/video/orvia/change.jpg" src="/assets/video/orvia/change.mp4" aria-label="Video with no sound: Now it is green."></video>
+          <button class="o-phone__toggle" type="button" aria-label="Pause video"></button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="o-band o-band--cream o-build" id="build" aria-labelledby="build-title">
+      <i class="o-mark o-edge" data-mark="assistant" data-speed=".25"></i>
+      <div class="o-shell o-build__grid">
+        <div>
+          <p class="o-kicker">Build with AI</p>
+          <h2 id="build-title" data-rise>Build apps with <em>Claude</em>, <em>ChatGPT</em> or any coding AI.</h2>
+          <p class="o-show__lede">Orvia keeps your apps, files and Home in one folder, and syncs that folder with Git. Any tool that can work with a Git repository can build for your phone.</p>
+          <ol class="o-steps">
+            <li><strong>Turn on sync.</strong> Orvia puts your folder in your own private Git repository.</li>
+            <li><strong>Ask your coding AI.</strong> It opens the repository and writes the app in HTML, CSS and JavaScript.</li>
+            <li><strong>Sync again.</strong> The app arrives on your phone, as a page, a widget or both.</li>
+          </ol>
+          <p class="o-build__note">You do not need to code or have a Git account to use Orvia. This is for when you want more.</p>
+        </div>
+        <div class="o-flow" role="img" aria-label="Diagram: Claude, ChatGPT or another coding AI writes an app into your private Git repository called my-orvia. Sync brings the app to Orvia on your phone.">
+          <div class="o-flow__node">
+            <p class="o-flow__label">Your coding AI</p>
+            <p class="o-flow__chips"><span>Claude</span><span>ChatGPT</span><span>and others</span></p>
+          </div>
+          <div class="o-flow__pipe"><i></i><i></i><i></i><span>writes the app</span></div>
+          <div class="o-flow__node o-flow__node--repo">
+            <p class="o-flow__label">Your private Git repository</p>
+            <pre class="o-flow__tree">my-orvia/
+  apps/
+    water/
+      manifest.json
+      index.html   <b>new</b>
+  files/</pre>
+          </div>
+          <div class="o-flow__pipe"><i></i><i></i><i></i><span>sync</span></div>
+          <div class="o-flow__node o-flow__node--phone">
+            <p class="o-flow__label">Orvia on your phone</p>
+            <p class="o-flow__tiles"><span></span><span></span><span></span><span class="o-flow__new">Water</span></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="shell">
-        <div class="section-header" data-reveal><p class="eyebrow">Built around doing</p><h2>From a thought to a working tool.</h2></div>
-        <div class="card-grid">
-          <article class="card" data-reveal><h3>Mini apps</h3><p>Small, purpose-built tools that can sit beside the rest of your day instead of becoming another sprawling system.</p></article>
-          <article class="card" data-reveal><h3>Skills</h3><p>Reusable ways for Orvia to help with common tasks and structured work.</p></article>
-          <article class="card" data-reveal><h3>Bots</h3><p>Focused assistants for repeated jobs, available from the same mobile workspace.</p></article>
-          <article class="card" data-reveal><h3>Guides</h3><p>Clear starting points for building, writing, automating, and exploring what Orvia can do.</p></article>
+    <section class="o-band o-band--paper o-privacy" id="privacy" aria-labelledby="privacy-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <div class="o-shell">
+        <p class="o-kicker">Privacy</p>
+        <h2 id="privacy-title" data-rise>Your data stays <em>yours</em>.</h2>
+        <p class="o-show__lede">Your chats, notes, reminders and apps are stored on your phone. You choose which AI answers you.</p>
+        <ul class="o-privacy__list">
+          <li><h3>Bring your own AI</h3><p>Add your own model and key from an AI provider. Chats that use your key go from your phone straight to that provider, not through Orvia's servers.</p></li>
+          <li><h3>Or sign in and use Orvia's</h3><p>Sign in with Google to use Orvia's hosted models. Nothing to set up.</p></li>
+          <li><h3>Nothing you write is kept</h3><p>Orvia's hosted service handles your messages, files and answers only while your request runs. It does not save them in its database or its logs. It keeps only what an account needs: your sign-in email, your plan, and how much AI each request used.</p></li>
+          <li><h3>No tracking, no ads, no selling</h3><p>Orvia has no analytics and no advertising. We do not sell your data. A hosted request goes through our server to OpenRouter and the AI company that answers it. The <a href="/orvia/privacy/">privacy policy</a> names every company involved.</p></li>
+        </ul>
+        <ul class="o-links">
+          <li><a href="/orvia/privacy/">Orvia privacy policy</a></li>
+          <li><a href="/orvia/terms/">Orvia terms of use</a></li>
+          <li><a href="/orvia/delete-account/">Request account deletion</a></li>
+          <li><a href="/orvia/support/">Support and AI reports</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="o-band o-band--wine o-close" aria-labelledby="close-title">
+      <i class="o-mark o-edge" data-mark="app" data-speed=".25"></i>
+      <i class="o-mark o-close__mark" data-mark="app" data-speed=".5"></i>
+      <div class="o-shell">
+        <h2 id="close-title" data-rise>Orvia. Grows with you.</h2>
+        <div class="o-actions">
+          <a class="o-button o-button--cream" href="mailto:sazid@ninetynine.systems?subject=Orvia%20early%20access">Ask for early access</a>
+          <span class="o-status">Free to download. Coming soon to Google Play</span>
         </div>
       </div>
     </section>
-
-    <section class="section section--soft">
-      <div class="shell">
-        <div class="section-header" data-reveal><p class="eyebrow">More views</p><div><h2>Playful when it can be. Useful when it matters.</h2><p>Orvia can move between practical tools and small, personal experiences without losing the simplicity of one home.</p></div></div>
-        <div class="phone-gallery">
-          <figure data-reveal><img src="/assets/images/orvia/Screenshot_20260902_134058_Orvia-400.webp" srcset="/assets/images/orvia/Screenshot_20260902_134058_Orvia-240.webp 240w, /assets/images/orvia/Screenshot_20260902_134058_Orvia-400.webp 400w, /assets/images/orvia/Screenshot_20260902_134058_Orvia-720.webp 720w" sizes="(max-width: 430px) 92vw, (max-width: 760px) 46vw, 300px" alt="Color Snake mini app in Orvia" width="1080" height="2340" loading="lazy" decoding="async"><figcaption>A mini app</figcaption></figure>
-          <figure data-reveal><img src="/assets/images/orvia/Screenshot_20260902_134510_Orvia-400.webp" srcset="/assets/images/orvia/Screenshot_20260902_134510_Orvia-240.webp 240w, /assets/images/orvia/Screenshot_20260902_134510_Orvia-400.webp 400w, /assets/images/orvia/Screenshot_20260902_134510_Orvia-720.webp 720w" sizes="(max-width: 430px) 92vw, (max-width: 760px) 46vw, 300px" alt="Orvia guides overview" width="1080" height="2340" loading="lazy" decoding="async"><figcaption>Guides overview</figcaption></figure>
-          <figure data-reveal><img src="/assets/images/orvia/Screenshot_20260902_134525_Orvia-400.webp" srcset="/assets/images/orvia/Screenshot_20260902_134525_Orvia-240.webp 240w, /assets/images/orvia/Screenshot_20260902_134525_Orvia-400.webp 400w, /assets/images/orvia/Screenshot_20260902_134525_Orvia-720.webp 720w" sizes="(max-width: 430px) 92vw, (max-width: 760px) 46vw, 300px" alt="Orvia skills screen" width="1080" height="2340" loading="lazy" decoding="async"><figcaption>Skills</figcaption></figure>
-          <figure data-reveal><img src="/assets/images/orvia/Screenshot_20260902_133256_Orvia-400.webp" srcset="/assets/images/orvia/Screenshot_20260902_133256_Orvia-240.webp 240w, /assets/images/orvia/Screenshot_20260902_133256_Orvia-400.webp 400w, /assets/images/orvia/Screenshot_20260902_133256_Orvia-720.webp 720w" sizes="(max-width: 430px) 92vw, (max-width: 760px) 46vw, 300px" alt="Create a bot in Orvia" width="1080" height="2340" loading="lazy" decoding="async"><figcaption>Create a bot</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--soft" aria-labelledby="orvia-information">
-      <div class="shell">
-        <div class="section-header"><p class="eyebrow">Orvia information</p><div><h2 id="orvia-information">Privacy, accounts, and support.</h2><p>Read how Orvia handles your data, request account deletion without reinstalling, or contact us about an unsafe AI response.</p></div></div>
-        <nav aria-label="Orvia policies and support"><ul><li><a href="/orvia/privacy/">Orvia privacy policy</a></li><li><a href="/orvia/terms/">Orvia terms of use</a></li><li><a href="/orvia/delete-account/">Request account deletion</a></li><li><a href="/orvia/support/">Support and AI reports</a></li></ul></nav>
-      </div>
-    </section>
-
   </main>
 
   <footer class="plain-footer">
@@ -90,5 +242,6 @@
     </div>
   </footer>
   <script src="/app.js" defer></script>
+  <script type="module" src="/orvia/landing.js"></script>
 </body>
 </html>
