@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ninetynine.systems LLC — software systems built to keep working</title>
   <meta name="description" content="ninetynine.systems LLC builds focused software products and dependable systems for how teams plan, decide, and operate.">
-  <meta name="theme-color" content="#f1f3f5">
+  <meta name="theme-color" content="#1f3fd6">
   <link rel="canonical" href="https://ninetynine.systems/">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="/assets/fonts/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/orvia/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/home.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ninetynine.systems">
   <meta property="og:url" content="https://ninetynine.systems/">
@@ -28,7 +30,7 @@
     }
   </script>
 </head>
-<body class="plain">
+<body class="plain home">
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
 
@@ -44,66 +46,73 @@
     </div>
   </header>
 
-  <main id="main" class="shell">
-    <section class="plain-intro" aria-labelledby="hero-title">
+  <main id="main">
+    <section class="lock-open" aria-labelledby="hero-title">
+      <div class="lock-mark" aria-hidden="true"><img src="/assets/brand-mark-half-1.svg" width="264" height="246" alt=""><img src="/assets/brand-mark-half-2.svg" width="264" height="246" alt=""></div>
       <h1 id="hero-title">Software systems built to keep working.</h1>
-      <p>We make our own software products and build software for teams.</p>
     </section>
 
-    <div class="plain-cols">
-      <section class="plain-main" id="products" aria-labelledby="products-title">
-        <h2 class="plain-h" id="products-title">products</h2>
-
-        <article class="plain-item" id="uslides">
-          <h3><a href="/uslides/">uslides</a></h3>
-          <p>Slides from one Markdown file. Runs in the browser, works offline, no account.</p>
-          <img class="plain-shot" src="/assets/images/uslides/uslides-editor-880.webp" srcset="/assets/images/uslides/uslides-editor-880.webp 880w, /assets/images/uslides/uslides-editor-1400.webp 1400w" sizes="(max-width: 720px) calc(100vw - 40px), 680px" alt="uslides with a Markdown deck in the editor and its slides drawn beside it" width="2880" height="1440" fetchpriority="high" decoding="async">
-        </article>
-
-        <article class="plain-item" id="orvia">
-          <h3><a href="/orvia/">Orvia</a> <span class="plain-state">coming soon</span></h3>
-          <p>A Home screen and an assistant for daily life. Android.</p>
-          <div class="plain-phones">
-              <button class="clip" type="button" aria-pressed="false" aria-label="Pause or play the video: Orvia's Home screen changing its look"><video muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/orvia/style.jpg" src="/assets/video/orvia/style.mp4"></video></button>
-              <button class="clip" type="button" aria-pressed="false" aria-label="Pause or play the video: live widgets on Orvia's Home screen"><video muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/orvia/widgets.jpg" src="/assets/video/orvia/widgets.mp4"></video></button>
-              <button class="clip" type="button" aria-pressed="false" aria-label="Pause or play the video: Orvia's assistant remembering a habit in a later chat"><video muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/orvia/habits.jpg" src="/assets/video/orvia/habits.mp4"></video></button>
-              <button class="clip" type="button" aria-pressed="false" aria-label="Pause or play the video: an Orvia app changed by asking for it"><video muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/orvia/change.jpg" src="/assets/video/orvia/change.mp4"></video></button>
+    <div id="products">
+      <section class="lock-band lock-band--yellow" id="uslides" aria-labelledby="uslides-title">
+        <div class="lock-tab"><h2 id="uslides-title"><a href="/uslides/">uslides</a></h2><span>available now</span></div>
+        <div class="lock-in">
+          <div class="lock-row">
+            <div class="lock-words">
+              <p class="lock-say">Slides from one Markdown file.</p>
+              <p>Runs in the browser, works offline, no account.</p>
             </div>
-        </article>
-
-        <article class="plain-item">
-          <h3><span id="planner">Planner</span>, <span id="billhead">Billhead</span> <span class="plain-state">in development</span></h3>
-          <p>A planning tool and an invoicing tool. Nothing to show yet.</p>
-        </article>
+            <div class="lock-actions"><a class="lock-button" href="/uslides/">See uslides</a><a class="lock-button lock-button--line" href="https://uslides.ninetynine.systems/" target="_blank" rel="noopener">Open the app</a></div>
+          </div>
+          <img class="lock-shot" src="/assets/images/uslides/uslides-editor-1400.webp" srcset="/assets/images/uslides/uslides-editor-880.webp 880w, /assets/images/uslides/uslides-editor-1400.webp 1400w, /assets/images/uslides/uslides-editor-2400.webp 2400w" sizes="(max-width: 1336px) calc(100vw - 40px), 1240px" alt="uslides with a Markdown deck in the editor and its slides drawn beside it" width="2880" height="1440" decoding="async">
+        </div>
       </section>
 
-      <aside class="plain-side">
-        <section class="plain-box" aria-labelledby="studio-title">
-          <h2 id="studio-title">studio</h2>
-          <p>We build for teams too: web and mobile software, automation, and support after launch.</p>
-          <a class="plain-button" href="/contact/">Start a project</a>
-          <p class="plain-small"><a href="/studio/">How we work</a></p>
-        </section>
+      <section class="lock-band lock-band--wine lock-band--right" id="orvia" aria-labelledby="orvia-title">
+        <div class="lock-tab"><h2 id="orvia-title"><a href="/orvia/">Orvia</a></h2><span>coming soon, Android</span></div>
+        <div class="lock-in lock-split">
+          <div class="lock-words">
+            <p class="lock-say">A Home screen and an assistant for daily life.</p>
+            <p>Live widgets, an assistant that remembers, and apps you can change by asking.</p>
+            <div class="lock-actions"><a class="lock-button" href="/orvia/">See Orvia</a><button class="lock-button lock-button--line" type="button" data-clips="orvia-clips" hidden>Pause videos</button></div>
+          </div>
+          <!-- #t starts each video past its title card, so four alike cards do not show at once. -->
+          <div class="lock-phones" id="orvia-clips">
+            <button class="clip" type="button" aria-pressed="false" aria-label="Pause or play the video: Orvia's Home screen changing its look"><video muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/orvia/style.jpg" src="/assets/video/orvia/style.mp4#t=10"></video></button>
+            <button class="clip" type="button" aria-pressed="false" aria-label="Pause or play the video: live widgets on Orvia's Home screen"><video muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/orvia/widgets.jpg" src="/assets/video/orvia/widgets.mp4#t=4"></video></button>
+            <button class="clip" type="button" aria-pressed="false" aria-label="Pause or play the video: Orvia's assistant remembering a habit in a later chat"><video muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/orvia/habits.jpg" src="/assets/video/orvia/habits.mp4#t=6"></video></button>
+            <button class="clip" type="button" aria-pressed="false" aria-label="Pause or play the video: an Orvia app changed by asking for it"><video muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/orvia/change.jpg" src="/assets/video/orvia/change.mp4#t=10"></video></button>
+          </div>
+        </div>
+      </section>
 
-        <section aria-labelledby="contact-title">
-          <h2 class="plain-h plain-h--small" id="contact-title">contact</h2>
-          <p class="plain-mono"><a href="mailto:sazid@ninetynine.systems">sazid@ninetynine.systems</a></p>
-        </section>
-
-        <section aria-labelledby="company-title">
-          <h2 class="plain-h plain-h--small" id="company-title">company</h2>
-          <p class="plain-small">ninetynine.systems LLC<br>Registered in Missouri, United States<br><a href="/company/">About the company</a></p>
-        </section>
-      </aside>
+      <section class="lock-band lock-band--white" aria-labelledby="next-title">
+        <div class="lock-tab"><h2 id="next-title"><span id="planner">Planner</span>, <span id="billhead">Billhead</span></h2><span>in development</span></div>
+        <div class="lock-in"><p>A planning tool and an invoicing tool. Nothing to show yet.</p></div>
+      </section>
     </div>
+
+    <section class="lock-band lock-band--ink lock-band--right" id="studio" aria-labelledby="studio-title">
+      <div class="lock-tab"><h2 id="studio-title"><a href="/studio/">Studio</a></h2><span>software for teams</span></div>
+      <div class="lock-in">
+        <div class="lock-row">
+          <div class="lock-words">
+            <p class="lock-say">We build for teams too.</p>
+            <p>Web and mobile software, automation, and support after launch.</p>
+          </div>
+          <div class="lock-actions"><a class="lock-button" href="/contact/">Start a project</a><a class="lock-link" href="/studio/">How we work</a></div>
+        </div>
+        <p class="lock-small"><a href="mailto:sazid@ninetynine.systems">sazid@ninetynine.systems</a><br>Registered in Missouri, United States. <a href="/company/">About the company</a></p>
+      </div>
+    </section>
   </main>
 
   <footer class="plain-footer">
     <div class="shell plain-footer__inner">
       <p class="site-footer__identity">ninetynine.systems LLC</p>
-      <span>© 2026</span>
+      <span>© 2027</span>
       <a href="/terms/">terms</a>
       <a href="/privacy/">privacy</a>
+      <a href="/llms.txt">for AI agents: llms.txt</a>
     </div>
   </footer>
 

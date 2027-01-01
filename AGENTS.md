@@ -1,7 +1,10 @@
 # Agent notes — ninetynine.systems website
 
-Static GitHub Pages site. Every page has `class="plain"` on its body; keep to that plain,
-text-first look (the `.plain` rules at the end of `styles.css`) and semantic HTML per route. Run `node scripts/check-typography.mjs` before
+Static GitHub Pages site. Every page has `class="plain"` on its body. Keep to that plain,
+text-first look (the `.plain` rules at the end of `styles.css`) and semantic HTML per route.
+Two pages have their own look on top of it: the homepage (`home.css`, full bands of colour
+joined by tabs) and `/orvia/` (`orvia/landing.css`). When a product, its state or a page
+changes, update `llms.txt` too: it is the site's guide for AI agents. Run `node scripts/check-typography.mjs` before
 claiming a change is ready.
 
 A product's name always links to its page on this site (`/uslides/`, `/orvia/`). Links that
