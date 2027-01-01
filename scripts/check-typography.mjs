@@ -118,10 +118,11 @@ for (const [index, source] of pageSource.entries()) {
 const company = pageSource[4];
 assert(home.includes('Software systems built to keep working.'), 'the selected homepage headline should be present');
 assert(!home.includes('hero__identity'), 'the homepage should not repeat the legal identity in the hero');
-assert(home.includes('/assets/images/orvia/Screenshot_20260902_133223_Orvia-400.webp'), 'the homepage should use the selected Orvia bots screen');
-assert(home.includes('/assets/images/orvia/Screenshot_20260902_133129_Orvia-400.webp'), 'the homepage should use the supplied Orvia home-screen capture');
-assert(home.includes('/assets/images/orvia/Screenshot_20260902_150911_Orvia-400.webp'), 'the homepage should use the supplied Orvia conversation capture');
-assert(!home.includes('/assets/images/orvia/Screenshot_20260902_134520_Orvia.jpg'), 'the replaced Orvia guides screen should not remain on the homepage');
+// The old Orvia screenshots showed bots and mini apps, which the app no longer has.
+for (const name of ['style', 'widgets', 'habits', 'change']) {
+  assert(home.includes(`/assets/video/orvia/${name}.mp4`), `the homepage should show the Orvia ${name} video`);
+}
+assert(!home.includes('/assets/images/orvia/Screenshot_'), 'the old Orvia screenshots should not remain on the homepage');
 assert(home.split('href="/contact/">Start a project</a>').length === 2, 'the homepage should keep one clear project action');
 assert(!home.includes('class="button button--light" href="/contact/">Start a project</a>'), 'the homepage hero should focus on the product systems');
 assert(!home.includes('Email us'), 'the homepage closing action should not be duplicated');

@@ -1399,3 +1399,12 @@ textarea { font: inherit; }
 
   .plain .detail-list li { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* A short product video with no sound, in place of a screenshot. app.js plays it only while
+   it is on screen. The whole video is a button that pauses it. Without script the poster stands. */
+.clip { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.clip video { display: block; width: 100%; height: auto; border: 1px solid #adb5bd; }
+.clip[aria-pressed="true"]::after {
+  content: "paused"; position: absolute; left: 8px; bottom: 8px; padding: 2px 8px;
+  background: #212529; color: #fff; font-size: 13px;
+}
