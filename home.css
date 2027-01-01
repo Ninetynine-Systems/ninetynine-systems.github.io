@@ -1,116 +1,27 @@
-/* The homepage. The logo's two halves lock together, then each product gets a full band of
-   its own colour. A band is joined to the one above by a tab that holds its name, the way the
-   two halves of the logo sit inside each other. Everything is scoped to .home; the shared
-   header and footer keep Inter. Archivo is the same file the Orvia page uses. */
-@font-face {
-  font-family: Archivo;
-  src: url("/orvia/fonts/archivo-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
+/* The homepage's opening: the logo's two halves slide together, then the headline rises.
+   Everything else on the page is in styles.css. */
+.opening--logo {
+  align-content: center; justify-items: center; gap: clamp(36px, 5vw, 60px);
+  /* With the header it fills the first screen. */
+  min-height: calc(100svh - 64px); padding: 40px var(--gutter) 130px; overflow: clip; text-align: center;
 }
-
-.home {
-  --h-blue: #1f3fd6;
-  --h-gutter: clamp(20px, 4vw, 48px);
-  /* Distance from the edge of the screen to the text column. */
-  --h-edge: max(var(--h-gutter), calc((100% - 1240px) / 2));
-  background: var(--h-blue);
-}
-.home main { background: var(--h-blue); color: #fff; font: 500 clamp(18px, 1.7vw, 22px)/1.45 Archivo, "Inter Variable", system-ui, sans-serif; }
-.home main p, .home main h1, .home main h2 { margin: 0; }
-.home main a, .home main a:hover { color: inherit; }
-.home main :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-
-.home .site-header { position: relative; border-bottom: 0; background: var(--h-blue); }
-.home .site-header .shell, .home .plain-footer .shell { width: auto; margin-inline: 0; padding-inline: var(--h-edge); }
-.home .site-header__inner { flex-wrap: wrap; justify-content: space-between; gap: 0 32px; padding-block: 8px; }
-.home .legalmark, .home .site-nav a { font-size: 16px; }
-.home .site-header a, .home .site-header a:hover { color: #fff; }
-/* This header has room for all four links on a phone. */
-.home .site-nav { flex-wrap: wrap; gap: 0 20px; }
-.home .site-nav a { display: block; }
-.home .legalmark__symbol { filter: invert(1); }
-.home .site-header :focus-visible { outline-color: #fff; }
-
-.lock-open {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(36px, 5vw, 60px);
-  /* With the header it fills the first screen. The bottom space is for the first tab. */
-  min-height: calc(100svh - 65px); padding: 40px var(--h-gutter) 130px; overflow: clip; text-align: center;
-}
-.lock-open h1 { max-width: 11em; font-size: clamp(42px, 6.8vw, 96px); font-weight: 800; line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
+.opening--logo h1 { max-width: 11em; }
 .lock-mark { display: grid; width: clamp(100px, min(max(170px, 22vw), 34svh), 290px); }
 .lock-mark img { grid-area: 1 / 1; width: 100%; }
 
-.lock-band { --tab: 64px; position: relative; padding: clamp(48px, 7vw, 96px) var(--h-edge) calc(clamp(48px, 7vw, 96px) + var(--tab)); background: var(--bg); color: var(--fg); scroll-margin-top: var(--tab); }
-.lock-band--yellow { --bg: #ffd43b; --fg: #1a1a2b; --on: #fff; }
-.lock-band--wine { --bg: #911b3e; --fg: #ffefea; --on: #751332; }
-.lock-band--white { --bg: #fff; --fg: #14151a; padding-top: 44px; }
-.lock-band--ink { --bg: #14151a; --fg: #fff; --on: #14151a; padding-bottom: clamp(48px, 7vw, 96px); }
-
-/* One pixel lower than the join, so no line shows between a tab and its band. */
-.lock-tab {
-  position: absolute; left: 0; bottom: calc(100% - 1px); display: flex; align-items: baseline; justify-content: space-between; gap: 0 20px;
-  min-width: min(46%, 720px); max-width: 100%; min-height: var(--tab); padding: 12px var(--h-gutter) 8px var(--h-edge); background: var(--bg); font-size: 16px; white-space: nowrap;
+@media (max-width: 600px) {
+  .opening--logo { min-height: calc(100svh - 108px); } /* the header has two rows here */
 }
-.lock-band--right .lock-tab { right: 0; left: auto; padding-inline: var(--h-gutter) var(--h-edge); }
-.lock-tab h2 { font-size: clamp(26px, 3vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
-.lock-tab a { text-decoration: none; }
-.lock-tab a:hover { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .12em; }
-
-.lock-in { display: grid; gap: clamp(32px, 4vw, 56px); }
-.lock-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; }
-.lock-words { display: grid; flex: 1 1 480px; gap: 20px; min-width: 0; }
-.lock-words p { max-width: 34em; text-wrap: pretty; }
-.home .lock-say { max-width: 10em; font-size: clamp(38px, 5.6vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
-.lock-band--ink .lock-say { max-width: 13em; }
-.lock-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.home main .lock-button {
-  display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 2px solid var(--fg);
-  background: var(--fg); color: var(--on); font: 700 18px/1 Archivo, "Inter Variable", sans-serif; text-decoration: none; cursor: pointer;
-}
-.home main .lock-button[hidden] { display: none; }
-.home main .lock-button:hover { color: var(--on); text-decoration: underline; text-underline-offset: 5px; }
-.home main .lock-button--line, .home main .lock-button--line:hover { background: none; color: var(--fg); }
-.lock-link { display: inline-flex; align-items: center; min-height: 44px; margin-left: 12px; font-size: 18px; font-weight: 600; text-underline-offset: 4px; }
-.lock-small { font-size: 17px; }
-.lock-shot { width: 100%; border: 2px solid var(--fg); }
-
-.lock-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 48px clamp(40px, 5vw, 72px); }
-.lock-split .lock-say { font-size: clamp(38px, 4.9vw, 66px); }
-.lock-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
-.home .clip video { border: 0; border-radius: clamp(10px, 1.3vw, 18px); }
-
-.home .plain-footer { border-top-color: #3a3c47; background: #14151a; color: #c9ccd6; }
-.home .plain-footer a, .home .plain-footer a:hover { color: inherit; }
-
 /* A phone on its side. */
 @media (max-height: 500px) {
-  .lock-open { gap: 20px; padding: 12px var(--h-gutter) 76px; }
-  .lock-open h1 { font-size: clamp(34px, 12svh, 58px); }
-}
-@media (max-width: 900px) {
-  .lock-split { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 600px) {
-  .lock-open { min-height: calc(100svh - 109px); } /* the header has two rows here */
-  .lock-band { --tab: 52px; }
-  .lock-tab { gap: 0 14px; font-size: 15px; }
-  .lock-tab h2 { font-size: clamp(21px, 6.6vw, 26px); }
-  .home .site-nav { column-gap: 16px; }
-  .lock-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .home .clip video { border-radius: 16px; }
-}
-
-@media (max-width: 359px) {
-  .home .site-nav { column-gap: 12px; }
-  .home .site-nav a { font-size: 15px; }
+  .opening--logo { gap: 20px; padding: 12px var(--gutter) 76px; }
+  .opening--logo h1 { font-size: clamp(34px, 12svh, 58px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .lock-mark img { animation: lock-a 1.3s cubic-bezier(.7, 0, .15, 1); }
   .lock-mark img + img { animation-name: lock-b; }
-  .lock-open h1 { animation: lock-rise .9s .75s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .opening--logo h1 { animation-delay: .75s; }
 }
 @keyframes lock-a { 0% { transform: translate(-57%, -28%); } 65%, 100% { transform: none; } }
 @keyframes lock-b { 0% { transform: translate(57%, 28%); } 65%, 100% { transform: none; } }
-@keyframes lock-rise { from { opacity: 0; transform: translateY(36px); } }

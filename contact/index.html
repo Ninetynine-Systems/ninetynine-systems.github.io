@@ -9,34 +9,73 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="/assets/fonts/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#1f3fd6">
+  <link rel="preload" href="/orvia/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="plain">
+<body class="on-blue">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
-  <header class="site-header" id="site-header"><div class="shell site-header__inner"><a class="legalmark" href="/" aria-label="ninetynine.systems home"><img class="legalmark__symbol" src="/assets/brand-mark.svg" width="28" height="26" alt=""><span>ninetynine.systems</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="/products/">products</a><a href="/studio/">studio</a><a href="/company/">company</a><a href="/contact/" aria-current="page">contact</a></nav></div></header>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="legalmark" href="/" aria-label="ninetynine.systems home"><img class="legalmark__symbol" src="/assets/brand-mark.svg" width="28" height="26" alt=""><span>ninetynine.systems</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/products/">products</a>
+        <a href="/studio/">studio</a>
+        <a href="/company/">company</a>
+        <a href="/contact/" aria-current="page">contact</a>
+      </nav>
+    </div>
+  </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="shell" data-reveal><p class="eyebrow">Contact</p><h1>Tell us what needs to work better.</h1><p class="lede">A short, concrete note is enough to begin. Describe the work, the people involved, and the outcome you are trying to reach.</p></div>
+    <section class="opening">
+      <h1>Tell us what needs to work better.</h1>
+      <p>A short, concrete note is enough to begin. Describe the work, the people involved, and the outcome you are trying to reach.</p>
     </section>
 
-    <section class="section">
-      <div class="shell contact-panel">
-        <div data-reveal><p class="eyebrow">Email</p><h2>Start the conversation directly.</h2><p>We do not use a website contact form. Email opens in your own mail app so you keep a copy of what you send.</p><a class="contact-email" href="mailto:sazid@ninetynine.systems?subject=Project%20inquiry">sazid@ninetynine.systems</a></div>
-        <div data-reveal><p class="eyebrow">Useful context</p><ul class="detail-list"><li><strong>The problem</strong><span>What is difficult, slow, risky, or unclear today?</span></li><li><strong>The people</strong><span>Who uses the system or depends on the outcome?</span></li><li><strong>The current state</strong><span>Is this a new idea, an existing product, or a workflow held together by several tools?</span></li><li><strong>The outcome</strong><span>What should be measurably or visibly better when the work is done?</span></li><li><strong>Constraints</strong><span>Include timing, existing technology, compliance needs, or other known boundaries if they matter.</span></li></ul></div>
+    <section class="band on-ink" id="email" aria-labelledby="email-title">
+      <div class="tab"><h2 id="email-title">Email</h2></div>
+      <div class="band-in">
+        <p><a class="email" href="mailto:sazid@ninetynine.systems?subject=Project%20inquiry">sazid@ninetynine.systems</a></p>
+        <div class="words"><p><strong>Start the conversation directly.</strong> We do not use a website contact form. Email opens in your own mail app so you keep a copy of what you send.</p></div>
       </div>
     </section>
 
-    <section class="section section--soft"><div class="shell"><div class="section-header" data-reveal><p class="eyebrow">What happens next</p><h2>A practical first response.</h2></div><div class="numbered-grid"><article class="numbered-step" data-reveal><span>01</span><h3>We read the context</h3><p>We look for the core problem, the people affected, and the decisions needed to move forward.</p></article><article class="numbered-step" data-reveal><span>02</span><h3>We ask what matters</h3><p>If the work looks like a fit, we reply with focused questions or suggest a short conversation.</p></article><article class="numbered-step" data-reveal><span>03</span><h3>We define a next step</h3><p>That may be discovery, a scoped build, a technical review, or a clear recommendation to take another path.</p></article></div></div></section>
+    <section class="band on-white band--right" id="useful-context" aria-labelledby="useful-context-title">
+      <div class="tab"><h2 id="useful-context-title">Useful context</h2></div>
+      <div class="band-in">
+        <ul class="facts">
+          <li><strong>The problem</strong><span>What is difficult, slow, risky, or unclear today?</span></li>
+          <li><strong>The people</strong><span>Who uses the system or depends on the outcome?</span></li>
+          <li><strong>The current state</strong><span>Is this a new idea, an existing product, or a workflow held together by several tools?</span></li>
+          <li><strong>The outcome</strong><span>What should be measurably or visibly better when the work is done?</span></li>
+          <li><strong>Constraints</strong><span>Include timing, existing technology, compliance needs, or other known boundaries if they matter.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band on-mist" id="what-happens-next" aria-labelledby="what-happens-next-title">
+      <div class="tab"><h2 id="what-happens-next-title">What happens next</h2></div>
+      <div class="band-in">
+        <div class="words">
+          <p class="say">A practical first response.</p>
+        </div>
+        <ol class="cards">
+          <li><span>01</span><h3>We read the context</h3><p>We look for the core problem, the people affected, and the decisions needed to move forward.</p></li>
+          <li><span>02</span><h3>We ask what matters</h3><p>If the work looks like a fit, we reply with focused questions or suggest a short conversation.</p></li>
+          <li><span>03</span><h3>We define a next step</h3><p>That may be discovery, a scoped build, a technical review, or a clear recommendation to take another path.</p></li>
+        </ol>
+      </div>
+    </section>
   </main>
 
-  <footer class="plain-footer">
-    <div class="shell plain-footer__inner">
+  <footer class="site-footer">
+    <div class="site-footer__inner">
       <p class="site-footer__identity">ninetynine.systems LLC</p>
       <span>© 2027</span>
       <a href="/terms/">terms</a>
       <a href="/privacy/">privacy</a>
+      <a href="/llms.txt">for AI agents: llms.txt</a>
     </div>
   </footer>
   <script src="/app.js" defer></script>

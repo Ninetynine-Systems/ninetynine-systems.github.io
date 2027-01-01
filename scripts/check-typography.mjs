@@ -149,7 +149,7 @@ for (const address of mailtoTargets) {
 const designCss = css.replace(/@font-face\s*\{[^}]*\}/g, '');
 const declaredWeights = [...designCss.matchAll(/font-weight:\s*([0-9]+)/g)].map((match) => Number(match[1]));
 for (const weight of declaredWeights) {
-  assert(weight >= 400 && weight <= 700, `font weight ${weight} is outside the Inter system`);
+  assert(weight >= 400 && weight <= 800, `font weight ${weight} is outside the type system`);
 }
 
 if (process.exitCode) process.exit(process.exitCode);

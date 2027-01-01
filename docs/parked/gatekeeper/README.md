@@ -17,6 +17,12 @@ Product captures remain under `assets/images/gatekeeper/`. Shared CSS for
 `.product-media--gatekeeper` remains in `styles.css`. Do not delete those when
 restoring or while parked.
 
+## The look has changed since
+
+The site got its coloured bands on 2027-01-01. These files still use the earlier classes
+(`plain`, `card`, `section` and so on), which `styles.css` no longer has. Keep their words and
+links, and put them into bands like those in `products/index.html` and `uslides/index.html`.
+
 ## Restore checklist
 
 1. Copy `product-page.html` to `/gatekeeper/index.html`.
