@@ -16,7 +16,7 @@ const pages = [
   'orvia/terms/index.html',
   'orvia/delete-account/index.html',
   'orvia/support/index.html',
-  'uslides/index.html',
+  'products/uslides/index.html',
 ];
 const pageSource = pages.map((page) => readFileSync(join(root, page), 'utf8'));
 const css = readFileSync(join(root, 'styles.css'), 'utf8');

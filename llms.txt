@@ -7,7 +7,7 @@ Every page is static HTML and can be read without JavaScript. The site has no fo
 ## Products
 
 - [Orvia](https://ninetynine.systems/orvia/): a Home screen and an assistant for daily life on Android. Coming soon. Its apps are HTML, CSS and JavaScript, and can be built by coding agents through Git sync.
-- [uslides](https://ninetynine.systems/uslides/): slides from one Markdown file. Available now, in the browser, offline, with no account. Agents can write decks for it: see [the app's llms.txt](https://uslides.ninetynine.systems/llms.txt) and [SKILL.md](https://uslides.ninetynine.systems/SKILL.md).
+- [uslides](https://ninetynine.systems/products/uslides/): slides from one Markdown file. Available now, in the browser, offline, with no account. Agents can write decks for it: see [the app's llms.txt](https://uslides.ninetynine.systems/llms.txt) and [SKILL.md](https://uslides.ninetynine.systems/SKILL.md).
 - Planner and Billhead: a planning tool and an invoicing tool. In development, with nothing to try yet.
 
 ## Company

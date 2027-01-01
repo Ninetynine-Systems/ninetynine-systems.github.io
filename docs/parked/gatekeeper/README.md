@@ -21,7 +21,7 @@ restoring or while parked.
 
 The site got its coloured bands on 2027-01-01. These files still use the earlier classes
 (`plain`, `card`, `section` and so on), which `styles.css` no longer has. Keep their words and
-links, and put them into bands like those in `products/index.html` and `uslides/index.html`.
+links, and put them into bands like those in `products/index.html` and `products/uslides/index.html`.
 
 ## Restore checklist
 
