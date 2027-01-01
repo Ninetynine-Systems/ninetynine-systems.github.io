@@ -16,7 +16,8 @@ bands of colour. Each band has a tab with its name that rises into the band abov
 When a product, its state or a page changes, update `llms.txt` too: it is the site's guide for
 AI agents. Run `node scripts/check-typography.mjs` before claiming a change is ready.
 
-A product's name always links to its page on this site (`/uslides/`, `/orvia/`). Links that
+A product's name always links to its page on this site (`/products/uslides/`, `/orvia/`). Do
+not use `/uslides/` for a page: that address redirects to the app. Links that
 open a product app itself (for example `https://uslides.ninetynine.systems/`) carry
 `target="_blank" rel="noopener"` so the app opens in a new tab.
 

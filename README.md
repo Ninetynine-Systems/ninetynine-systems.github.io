@@ -10,7 +10,7 @@ studio, contact information, and public website policies.
 - `/llms.txt` — a short guide to the site for AI agents
 - `/products/` — portfolio overview
 - `/orvia/` — Orvia product page with real mobile captures
-- `/uslides/` — uslides product page with real captures; it holds the links to the app at
+- `/products/uslides/` — uslides product page with real captures; it holds the links to the app at
   https://uslides.ninetynine.systems/ and to its files for AI agents
 - `docs/parked/gatekeeper/` — Gatekeeper public listings parked until release-ready
 - `/studio/` — capabilities, process, and working model
